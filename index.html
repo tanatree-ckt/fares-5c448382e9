@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Fares to Japan &amp; Korea</title>
+<title>Fares to China &amp; Korea</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@500&display=swap">
 <style>
@@ -30,6 +30,7 @@ section { display: grid; gap: 14px; }
 .cabin button { font: 600 15px var(--body); color: var(--muted); background: none; border: 0; border-radius: 9px; padding: 9px 18px; cursor: pointer; }
 .cabin button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .cabin button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cabin button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
 
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
 .pick { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; align-content: start; }
@@ -94,6 +95,7 @@ td a { color: var(--accent); font-size: 13px; white-space: nowrap; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f-cn" viewBox="0 0 30 20"><rect width="30" height="20" fill="#de2910"/><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07" fill="#ffde00"/><polygon points="10.34,1.06 10.32,1.79 11.00,2.03 10.30,2.24 10.28,2.96 9.87,2.36 9.17,2.56 9.62,1.99 9.21,1.38 9.89,1.63" fill="#ffde00"/><polygon points="12.64,3.23 12.37,3.91 12.93,4.37 12.20,4.32 11.93,5.00 11.75,4.29 11.03,4.24 11.65,3.86 11.47,3.15 12.03,3.62" fill="#ffde00"/><polygon points="12.34,6.06 12.32,6.79 13.00,7.03 12.30,7.24 12.28,7.96 11.87,7.36 11.17,7.56 11.62,6.99 11.21,6.38 11.89,6.63" fill="#ffde00"/><polygon points="10.00,8.00 10.22,8.69 10.95,8.69 10.36,9.12 10.59,9.81 10.00,9.38 9.41,9.81 9.64,9.12 9.05,8.69 9.78,8.69" fill="#ffde00"/></symbol>
 <symbol id="f-jp" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
 <symbol id="f-kr" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><path d="M10 10a5 5 0 0 1 10 0z" fill="#cd2e3a"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047a0"/><g fill="#000"><g transform="translate(5.5 4) rotate(-35)"><rect x="-2.5" y="-1.6" width="5" height="0.9"/><rect x="-2.5" y="-0.45" width="5" height="0.9"/><rect x="-2.5" y="0.7" width="5" height="0.9"/></g><g transform="translate(24.5 4) rotate(35)"><rect x="-2.5" y="-1.6" width="5" height="0.9"/><rect x="-2.5" y="-0.45" width="5" height="0.9"/><rect x="-2.5" y="0.7" width="5" height="0.9"/></g><g transform="translate(5.5 16) rotate(35)"><rect x="-2.5" y="-1.6" width="5" height="0.9"/><rect x="-2.5" y="-0.45" width="5" height="0.9"/><rect x="-2.5" y="0.7" width="5" height="0.9"/></g><g transform="translate(24.5 16) rotate(-35)"><rect x="-2.5" y="-1.6" width="5" height="0.9"/><rect x="-2.5" y="-0.45" width="5" height="0.9"/><rect x="-2.5" y="0.7" width="5" height="0.9"/></g></g></symbol></defs></svg>
 <div class="wrap">
@@ -103,8 +105,8 @@ td a { color: var(--accent); font-size: 13px; white-space: nowrap; }
       <div class="sel">
         <span class="sel-label">Season</span>
         <div class="cabin" role="group" aria-label="Season" id="f-season">
-          <button data-v="winter" aria-pressed="true">Winter</button>
-          <button data-v="spring" aria-pressed="false">Spring</button>
+          <button data-v="winter" aria-pressed="false" disabled title="Coming soon">Winter</button>
+          <button data-v="spring" aria-pressed="true">Spring</button>
           <button data-v="summer" aria-pressed="false">Summer</button>
         </div>
       </div>
@@ -132,14 +134,13 @@ td a { color: var(--accent); font-size: 13px; white-space: nowrap; }
     <div class="controls">
       <div class="seg" role="group" aria-label="Destination" id="f-dest">
         <button data-v="all" aria-pressed="true">All</button>
-        <button data-v="Japan" aria-pressed="false">Japan</button>
+        <button data-v="China" aria-pressed="false">China</button>
         <button data-v="Korea" aria-pressed="false">Korea</button>
       </div>
       <div class="seg" role="group" aria-label="Departure airport" id="f-from">
         <button data-v="all" aria-pressed="true">All airports</button>
         <button data-v="LAX" aria-pressed="false">LAX</button>
         <button data-v="SAN" aria-pressed="false">SAN</button>
-        <button data-v="SNA" aria-pressed="false">SNA</button>
         <button data-v="ONT" aria-pressed="false">ONT</button>
       </div>
       <label class="toggle"><input type="checkbox" id="f-nonstop"> Nonstop only</label>
@@ -164,15 +165,9 @@ td a { color: var(--accent); font-size: 13px; white-space: nowrap; }
 
 <script>
 const SEASONS = {
-  winter: { name: "Winter", chips: ["Depart after Dec 17", "Return before Jan 3", "10+ days"], D: {
-    a: { label: "Dec 18 – Jan 2", days: 15, d: "2026-12-18", r: "2027-01-02" },
-    b: { label: "Dec 20 – Dec 31", days: 11, d: "2026-12-20", r: "2026-12-31" },
-    c: { label: "Dec 22 – Jan 2", days: 11, d: "2026-12-22", r: "2027-01-02" } } },
-  spring: { name: "Spring", chips: ["Leave after Mar 18", "Return before Mar 28", "6+ days"], D: {
-    a: { label: "Mar 19 – Mar 25", days: 6, d: "2027-03-19", r: "2027-03-25" },
-    b: { label: "Mar 20 – Mar 27", days: 7, d: "2027-03-20", r: "2027-03-27" },
-    c: { label: "Mar 21 – Mar 27", days: 6, d: "2027-03-21", r: "2027-03-27" } } },
-  summer: { name: "Summer", chips: ["Leave after May 30", "Return before Aug 6", "10+ days"], D: {
+  spring: { name: "Spring", chips: ["Leave on or after Mar 16", "Return by Mar 26", "10 days"], D: {
+    a: { label: "Mar 16 – Mar 26", days: 10, d: "2027-03-16", r: "2027-03-26" } } },
+  summer: { name: "Summer", chips: ["Leave on or after Jun 1", "Return by Aug 2", "10 – 13 days"], D: {
     a: { label: "Jun 1 – Jun 11", days: 10, d: "2027-06-01", r: "2027-06-11" },
     b: { label: "Jun 15 – Jun 25", days: 10, d: "2027-06-15", r: "2027-06-25" },
     c: { label: "Jul 6 – Jul 16", days: 10, d: "2027-07-06", r: "2027-07-16" },
@@ -184,8 +179,8 @@ const CAB = {
   bus: { name: "business", code: 3, hash: "business" }
 };
 const DEST = {
-  TYO: ["Tokyo", "Japan", "/m/07dfk"], HND: ["Tokyo Haneda", "Japan", "/m/07dfk"], NRT: ["Tokyo Narita", "Japan", "/m/07dfk"],
-  KIX: ["Osaka", "Japan", "KIX"], ICN: ["Seoul", "Korea", "ICN"]
+  PVG: ["Shanghai Pudong", "China", "PVG"], SHA: ["Shanghai Hongqiao", "China", "SHA"], PKX: ["Beijing Daxing", "China", "PKX"],
+  ICN: ["Seoul", "Korea", "ICN"]
 };
 
 // Google Flights link with the right cabin already selected (1 = economy, 2 = premium economy, 3 = business)
@@ -201,813 +196,124 @@ function link(f, cabin, season) {
 }
 const row = ([dk, from, to, airline, stops, via, time, dur, price, full = true]) => ({ dk, from, to, airline, stops, via, time, dur, price, full, country: DEST[to][1] });
 
-// [dates, from, to, airline, stops, via, outbound, duration, price]
-const ECO = [
-  ["c","LAX","NRT","Korean Air",1,"ICN","11:00a → 9:25p +1","17h 25m",2184],
-  ["c","LAX","NRT","Asiana / Korean Air",1,"ICN","9:00a → 7:30p +1","17h 30m",2282],
-  ["c","LAX","HND","Delta",0,"","10:15a → 3:20p +1","12h 5m",2294],
-  ["c","LAX","NRT","Asiana",1,"ICN","9:00a → 8:20p +1","18h 20m",2334],
-  ["c","LAX","NRT","Asiana",1,"ICN","11:50p → 5:55p +2","25h 5m",2334],
-  ["c","LAX","ICN","Air Premia",0,"","9:50a → 4:20p +1","13h 30m",2444],
-  ["c","LAX","ICN","Asiana",0,"","9:00a → 3:35p +1","13h 35m",2583],
-  ["c","LAX","ICN","Asiana",0,"","11:50p → 6:10a +2","13h 20m",2583],
-  ["c","LAX","ICN","Finnair",1,"HEL","6:50p → 12:25p +2","24h 35m",2677],
-  ["c","LAX","ICN","Alaska / Korean Air",1,"SEA","7:45p → 5:20a +2","16h 35m",3182],
-  ["a","LAX","HND","Delta",1,"HNL","8:10a → 6:45p +1","17h 35m",2348],
-  ["a","LAX","NRT","Korean Air",1,"ICN","11:00a → 9:25p +1","17h 25m",2657],
-  ["a","LAX","HND","United",2,"HNL, GUM","9:00a → 10:50p +1","20h 50m",2925],
-  ["a","LAX","NRT","ANA",0,"","11:30a → 4:30p +1","12h",3308],
-  ["a","LAX","NRT","United",0,"","11:05a → 3:55p +1","11h 50m",3351],
-  ["a","LAX","HND","United",0,"","11:30a → 4:30p +1","12h",3373],
-  ["a","LAX","HND","American",0,"","9:55a → 3:05p +1","12h 10m",3448],
-  ["a","LAX","HND","Delta",0,"","10:15a → 3:20p +1","12h 5m",3545],
-  ["a","LAX","KIX","Korean Air",1,"ICN","11:00a → 10:40p +1","18h 40m",2660],
-  ["a","LAX","KIX","Alaska",1,"HNL","8:05a → 6:45p +1","17h 40m",2755],
-  ["a","LAX","KIX","Alaska",1,"HNL","5:10p → 6:45p +2","32h 35m",3215],
-  ["a","LAX","KIX","China Airlines",1,"TPE","10:40p → 1:20p +2","21h 40m",3358],
-  ["a","LAX","ICN","Air Premia",0,"","9:50a → 4:20p +1","13h 30m",3194],
-  ["a","LAX","ICN","EVA Air",1,"TPE","10:40a → 10:30a +2","30h 50m",3325],
-  ["a","LAX","ICN","Air Premia",0,"","10:30p → 4:50a +2","13h 20m",3419],
-  ["a","LAX","ICN","United",1,"SFO","7:11a → 4:15p +1","16h 4m",3442],
-  ["a","LAX","ICN","Asiana",0,"","9:00a → 3:35p +1","13h 35m",3740],
-  ["a","SAN","NRT","United",1,"LAX","6:20a → 3:55p +1","16h 35m",3041],
-  ["a","SAN","NRT","JAL",0,"","11:45a → 4:45p +1","12h",3082],
-  ["a","SAN","HND","United / ANA",2,"LAX, YVR","6:20a → 6:55p +1","19h 35m",3109],
-  ["a","SAN","NRT","United / ANA",1,"LAX","6:20a → 4:30p +1","17h 10m",3240],
-  ["a","SAN","NRT","United",1,"DEN","6:45a → 3:35p +1","15h 50m",3284],
-  ["a","SAN","ICN","Air Canada",1,"YVR","5:00p → 5:10p +2","31h 10m",3440],
-  ["a","SAN","ICN","United",1,"SFO","7:25a → 4:15p +1","15h 50m",3484],
-  ["a","SAN","ICN","Alaska / China Airlines",2,"SFO, TPE","6:49p → 11:20a +2","23h 31m",3618],
-  ["a","SAN","ICN","United",1,"SFO","7:43p → 5:40a +2","16h 57m",3930],
-  ["a","SNA","NRT","Alaska / JAL",1,"SEA","6:45a → 3:30p +1","15h 45m",4263],
-  ["a","SNA","HND","United / ANA",2,"SFO, SEA","9:29a → 7:15p +1","16h 46m",4249],
-  ["a","SNA","ICN","United",1,"SFO","7:00a → 4:15p +1","16h 15m",3418],
-  ["a","SNA","ICN","United",1,"SFO","7:10p → 5:40a +2","17h 30m",3930],
-  ["a","SNA","ICN","Delta / Korean Air",1,"SEA","7:00a → 3:55p +1","15h 55m",3979],
-  ["a","ONT","HND","Delta",2,"SLC, HNL","1:11p → 6:45p +2","36h 34m",2818],
-  ["a","ONT","HND","Alaska",1,"HNL","7:20a → 7:30p +1","19h 10m",3610],
-  ["a","ONT","HND","Alaska",1,"HNL","7:20a → 5:15p +1","16h 55m",3710],
-  ["a","ONT","TYO","Alaska / Philippine Airlines",2,"HNL, MNL","7:20a → 8:00a +3","55h 40m",3735],
-  ["a","ONT","NRT","American / JAL",2,"PHX, LAX","6:00a → 4:40p +1","17h 40m",3785],
-  ["a","ONT","ICN","United",1,"SFO","6:00a → 4:15p +1","17h 15m",3452],
-  ["a","ONT","ICN","Alaska / Philippine Airlines",2,"HNL, MNL","7:20a → 6:05a +3","53h 45m",3511],
-  ["a","ONT","ICN","Delta / Korean Air",1,"SEA","7:00a → 3:55p +1","15h 55m",3979],
-  ["a","ONT","ICN","United",1,"SFO","4:00p → 5:40a +2","20h 40m",3981],
-].map(row);
-
-// Same columns, plus whether every flight is premium economy
-const PE = [
-  ["b","LAX","TYO","United / ANA",1,"HNL","6:45p → 3:45p +2","28h",3434,false],
-  ["b","LAX","TYO","United",2,"HNL, GUM","9:00a → 10:50p +1","20h 50m",3487,false],
-  ["b","LAX","TYO","WestJet",1,"YYC","7:00a → 4:30p +1","16h 30m",4672,true],
-  ["b","LAX","TYO","American",0,"","9:55a → 3:05p +1","12h 10m",5224,true],
-  ["b","LAX","TYO","United",0,"","11:30a → 4:30p +1","12h",5703,true],
-  ["a","LAX","HND","United",2,"HNL, GUM","9:00a → 10:50p +1","20h 50m",3458,false],
-  ["a","LAX","NRT","ANA",0,"","11:30a → 4:30p +1","12h",4029,true],
-  ["a","LAX","NRT","United / ANA",1,"HNL","6:45p → 3:45p +2","28h",4051,false],
-  ["a","LAX","NRT","JAL",0,"","11:50a → 4:40p +1","11h 50m",6930,true],
-  ["b","LAX","KIX","Philippine",1,"MNL","11:10a → 7:55a +2","27h 45m",3999,false],
-  ["b","LAX","KIX","EVA Air",1,"TPE","10:35p → 9:55a +2","18h 20m",4990,false],
-  ["b","LAX","KIX","EVA Air",1,"TPE","11:00p → 11:55a +2","19h 55m",4990,false],
-  ["b","LAX","KIX","China Airlines",1,"TPE","10:40p → 11:35a +2","19h 55m",5040,false],
-  ["b","LAX","KIX","United",1,"SFO","7:25a → 4:45p +1","16h 20m",5715,false],
-  ["a","LAX","KIX","ANA",1,"Tokyo","11:30a → 9:50p +1","17h 20m",5791,false],
-  ["a","LAX","KIX","JAL / Jetstar",1,"NRT","11:50a → 8:25p +1","15h 35m",6942,false],
-  ["b","LAX","ICN","United / Air Canada",2,"SFO, YVR","6:00a → 5:10p +1","18h 10m",3636,false],
-  ["b","LAX","ICN","Air Canada",1,"YVR","7:20a → 5:10p +1","16h 50m",3659,false],
-  ["b","LAX","ICN","Philippine",1,"MNL","11:10a → 6:05a +2","25h 55m",3827,false],
-  ["b","LAX","ICN","Air Premia",0,"","9:50a → 4:20p +1","13h 30m",4114,true],
-  ["b","LAX","ICN","United",1,"SFO","7:25a → 4:15p +1","15h 50m",4778,false],
-  ["a","LAX","ICN","Air Premia",0,"","9:50a → 4:20p +1","13h 30m",6234,true],
-  ["a","LAX","ICN","Cathay Pacific",1,"HKG","11:05a → 12:40a +2","20h 35m",7762,false],
-  ["b","SAN","TYO","United / ANA",2,"SFO, SEA","7:25a → 7:15p +1","18h 50m",4201,false],
-  ["b","SAN","NRT","United",2,"SFO, LAX","7:43p → 3:55p +2","27h 12m",4217,false],
-  ["b","SAN","ICN","Alaska / Philippine Airlines",2,"HNL, MNL","5:56p → 6:05a +3","43h 9m",3403,false],
-  ["b","SAN","ICN","Delta",1,"SEA","6:45p → 5:45p +2","30h",4572,false],
-  ["b","SAN","ICN","Delta",1,"SEA","7:36a → 5:45p +1","17h 9m",4614,false],
-  ["b","SNA","TYO","Alaska / JAL",2,"PDX, SAN","9:07p → 4:45p +2","26h 38m",2596,false],
-  ["b","SNA","TYO","American / JAL",2,"PHX, SAN","7:24p → 4:45p +2","28h 21m",2634,false],
-  ["b","SNA","TYO","Alaska / JAL",1,"SFO","8:30p → 4:00p +2","26h 30m",2944,false],
-  ["b","SNA","TYO","Alaska / JAL",1,"SEA","5:57p → 3:30p +2","28h 33m",2954,false],
-  ["b","SNA","TYO","American",1,"DFW","6:37p → 3:30p +2","27h 53m",3125,false],
-  ["b","SNA","ICN","United",1,"SFO","7:10p → 4:15p +2","28h 5m",4843,false],
-  ["b","SNA","ICN","United",1,"SFO","7:45a → 4:15p +1","15h 30m",4879,false],
-  ["b","ONT","NRT","United",2,"SFO, LAX","6:27p → 3:55p +2","28h 28m",3917,false],
-  ["b","ONT","HND","American",1,"DFW","7:00a → 6:25p +1","18h 25m",3982,false],
-  ["b","ONT","ICN","Alaska / Philippine Airlines",2,"HNL, MNL","7:20a → 6:05a +3","53h 45m",4394,false],
-  ["b","ONT","ICN","Delta",1,"SEA","11:59a → 5:45p +2","36h 46m",4789,false],
-  ["b","ONT","ICN","United",1,"SFO","6:27p → 4:15p +2","28h 48m",4843,false],
-].map(row);
-
-// Rows pasted from Google Flights as price|stops|airline|outbound|duration|layover cities|MIX (MIX = part of the trip is in another cabin)
-const VIA = { Honolulu: "HNL", Guam: "GUM", Seoul: "ICN", "Taipei City": "TPE", "Hong Kong": "HKG", Manila: "MNL", Seattle: "SEA", "San Francisco": "SFO", Vancouver: "YVR", Dallas: "DFW", "Salt Lake City": "SLC", "Los Angeles": "LAX", "Las Vegas": "LAS", Guangzhou: "CAN", Calgary: "YYC", Nadi: "NAN", Tokyo: "Tokyo", Portland: "PDX", Phoenix: "PHX", Helsinki: "HEL", "San Diego": "SAN" };
-const X = (dk, from, to, raw) => raw.trim().split("\n").map(l => {
-  const [p, s, al, tm, du, via, mx] = l.split("|");
-  return [dk, from, to, al.replace(/\. Operated.*$/, "").replace(/\b(Asiana|Philippine|Singapore|STARLUX) Airlines/g, "$1").replace(/ and /g, " / "),
-    +s, via.split(",").filter(Boolean).map(v => VIA[v] || v).join(", "), tm.replace(">", " → ").replace(/\+(\d)/, " +$1"), du, +p, mx !== "MIX"];
-});
-const build = (...groups) => groups.flat().map(row);
-ECO.push(...build(
-  X("b","LAX","TYO",`
-2115|1|Air Canada|7:20a>4:40p+1|16h 20m|Vancouver|
-2291|1|United and ANA|6:45p>3:45p+2|28h|Honolulu|
-2306|2|United|6:45p>10:50p+2|35h 5m|Honolulu,Guam|
-2668|1|Asiana Airlines|11:50p>11:20a+2|18h 30m|Seoul|
-2851|0|United|11:30a>4:30p+1|12h||
-2851|0|ANA|3:45p>9:05p+1|12h 20m||`),
-  X("b","LAX","KIX",`
-2292|1|Asiana Airlines and Korean Air|11:50p>10:45a+2|17h 55m|Seoul|
-2324|1|Asiana Airlines|11:50p>9:15a+2|16h 25m|Seoul|
-2682|1|Asiana Airlines|11:50p>7:00p+2|26h 10m||
-2874|1|Korean Air|11:00a>8:45p+1|16h 45m|Seoul|
-3009|1|EVA Air|10:35p>9:55a+2|18h 20m|Taipei City|
-3387|0|JAL|1:30p>7:10p+1|12h 40m||`),
-  X("b","LAX","ICN",`
-2229|1|United|10:32p>4:15p+2|24h 43m|San Francisco|
-2375|1|Air Canada|5:55p>5:10p+2|30h 15m|Vancouver|
-2424|1|Air Canada|7:20a>5:10p+1|16h 50m|Vancouver|
-2517|1|Alaska and Korean Air|8:43p>3:55p+2|26h 12m|Seattle|
-2524|1|Alaska|7:00a>5:35p+1|17h 35m|Seattle|
-2744|0|Air Premia|9:50a>4:20p+1|13h 30m||
-2754|0|Korean Air|11:00a>5:35p+1|13h 35m||`)
-));
-PE.push(...build(
-  X("c","LAX","TYO",`
-3434|1|United and ANA|6:45p>3:45p+2|28h|Honolulu|MIX
-3786|0|United|11:05a>3:55p+1|11h 50m||
-4113|0|ANA|11:30a>4:30p+1|12h||
-4117|1|United|7:25a>3:05p+1|14h 40m|San Francisco|MIX
-5308|2|United|6:45p>10:50p+2|35h 5m|Honolulu,Guam|MIX`),
-  X("c","LAX","KIX",`
-5830|1|Cathay Pacific|11:05a>6:20a+2|26h 15m|Hong Kong|MIX
-6521|1|American and Jetstar|9:55a>8:25p+1|17h 30m||MIX
-6523|1|American and JAL|12:05a>8:30a+1|15h 25m|Tokyo|MIX
-6523|1|American and JAL|9:55a>10:20p+1|19h 25m|Tokyo|MIX
-7057|1|JAL and Jetstar|11:50a>8:25p+1|15h 35m|Tokyo|MIX`),
-  X("c","LAX","ICN",`
-4559|0|Air Premia|9:50a>4:20p+1|13h 30m||
-5312|1|Air Canada|5:55p>5:10p+2|30h 15m|Vancouver|MIX
-5529|2|United and Air Canada|6:00a>5:10p+1|18h 10m|San Francisco,Vancouver|MIX
-5562|1|Air Canada|7:20a>5:10p+1|16h 50m|Vancouver|MIX
-5914|1|United|7:45p>5:40a+2|16h 55m|San Francisco|MIX`),
-  X("c","SAN","TYO",`
-3892|1|United|6:20a>3:55p+1|16h 35m|Los Angeles|MIX
-4036|1|United|6:45a>3:35p+1|15h 50m|Denver|MIX
-4313|1|United and ANA|6:20a>4:30p+1|17h 10m|Los Angeles|MIX
-4313|1|United|7:25a>3:05p+1|14h 40m|San Francisco|MIX
-5359|1|Delta|4:57p>2:35p+2|28h 38m|Minneapolis|MIX
-5781|0|JAL|11:45a>4:45p+1|12h||`)
-));
-
-const SPRING_ECO = build(
-  X("a","LAX","TYO",`
-1149|1|EVA Air|12:30a>7:20p+1|26h 50m|Taipei City|
-1149|1|EVA Air|11:40a>12:55p+2|33h 15m|Taipei City|
-1190|1|EVA Air|12:30a>8:20p+1|27h 50m||
-1229|1|Cathay Pacific|11:45p>9:15p+2|29h 30m|Hong Kong|
-1324|1|EVA Air|12:30a>12:00p+1|19h 30m|Taipei City|
-1741|0|Singapore Airlines|1:45p>5:40p+1|11h 55m||
-1890|0|ANA|12:30p>4:30p+1|12h||`),
-  X("a","LAX","KIX",`
-1090|2|Cathay Pacific|11:45p>2:45p+2|23h|Hong Kong,Taipei City|
-1193|1|EVA Air|12:30a>4:55p+1|24h 25m|Taipei City|
-1263|1|Cathay Pacific|11:45p>3:10p+2|23h 25m|Hong Kong|
-1284|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-1288|1|EVA Air|12:30a>11:55a+1|19h 25m|Taipei City|`),
-  X("a","LAX","ICN",`
-1011|1|Delta and Korean Air|6:00p>5:10a+2|19h 10m|Las Vegas|
-1037|1|Cathay Pacific|12:05p>12:40a+2|20h 35m|Hong Kong|
-1084|0|Air Premia|10:50a>4:20p+1|13h 30m||
-1084|0|Air Premia|11:30p>4:50a+2|13h 20m||
-1106|0|Korean Air|12:00p>5:35p+1|13h 35m||`),
-  X("b","LAX","TYO",`
-1077|1|Cathay Pacific|10:20p>1:10p+2|22h 50m|Hong Kong|
-1077|1|Cathay Pacific|10:20p>9:15p+2|30h 55m|Hong Kong|
-1279|1|STARLUX Airlines|11:50p>12:35p+2|20h 45m|Taipei City|
-1279|1|Cathay Pacific|11:45p>1:10p+2|21h 25m|Hong Kong|
-1418|1|EVA Air|11:40a>11:00a+2|31h 20m||
-1654|0|ANA|12:30p>4:30p+1|12h||
-1733|0|American|10:40a>3:05p+1|12h 25m||`),
-  X("b","LAX","KIX",`
-1080|1|Cathay Pacific|10:20p>3:10p+2|24h 50m|Hong Kong|
-1102|2|Cathay Pacific|10:20p>2:45p+2|24h 25m|Hong Kong,Taipei City|
-1163|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|
-1199|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-1280|1|Korean Air|10:00p>10:45a+2|20h 45m|Seoul|
-2775|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("b","LAX","ICN",`
-956|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|
-956|1|Cathay Pacific|11:45p>6:35p+2|26h 50m|Hong Kong|
-982|1|China Southern|11:00p>1:15p+2|22h 15m|Guangzhou|
-1056|0|Korean Air|10:00p>3:00a+2|13h||
-1156|0|Korean Air|12:00p>5:35p+1|13h 35m||`),
-  X("c","LAX","TYO",`
-1188|0|ZIPAIR Tokyo|10:40a>2:25p+1|11h 45m||
-1894|0|Singapore Airlines|1:45p>5:40p+1|11h 55m||`),
-  X("c","LAX","KIX",`
-1172|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-1193|1|STARLUX Airlines|11:50p>11:10a+2|19h 20m|Taipei City|
-2752|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("c","LAX","ICN",`
-994|0|Asiana Airlines|10:00a>3:35p+1|13h 35m||`),
-  X("a","SAN","TYO",`
-1970|1|United and ANA|7:15a>3:25p+1|16h 10m|San Francisco|
-2564|0|JAL|12:40p>4:40p+1|12h||`),
-  X("a","SAN","ICN",`
-1342|1|Delta and Korean Air|6:50a>3:55p+1|17h 5m|Seattle|
-1432|1|United|6:20a>4:15p+1|17h 55m|San Francisco|`),
-  X("a","SNA","TYO",`
-2225|1|Alaska|8:02a>3:25p+1|15h 23m|Seattle|`),
-  X("a","SNA","ICN",`
-1122|1|Delta and Korean Air|7:15a>3:55p+1|16h 40m|Seattle|
-1168|1|Delta and Korean Air|7:05p>4:20a+2|17h 15m|Seattle|
-1253|1|Delta|7:15a>5:45p+1|18h 30m|Seattle|
-1438|2|Alaska and EVA Air|7:59p>10:30a+2|22h 31m|San Francisco,Taipei City|
-1498|1|United|7:20a>4:15p+1|16h 55m|San Francisco|`),
-  X("a","ONT","TYO",`
-1267|1|China Airlines|11:50p>10:15p+2|30h 25m||
-1362|1|STARLUX Airlines|10:45p>12:35p+2|21h 50m|Taipei City|`),
-  X("a","ONT","ICN",`
-1122|1|Delta and Korean Air. Operated by SkyWest DBA Delta Connection|7:00a>3:55p+1|16h 55m|Seattle|
-1169|1|Delta and Korean Air. Operated by SkyWest DBA Delta Connection|5:47p>4:20a+2|18h 33m|Seattle|
-1224|1|China Airlines|11:50p>11:20a+2|19h 30m|Taipei City|
-1417|2|Alaska and EVA Air|4:00p>6:45p+2|34h 45m|Seattle,Taipei City|
-1499|1|United|9:03a>4:15p+1|15h 12m|San Francisco|`)
-);
-
-const SPRING_PE = build(
-  X("a","LAX","TYO",`
-2202|1|Philippine Airlines|12:10p>2:10p+2|34h|Manila|MIX
-2252|1|Philippine Airlines|12:10p>12:50p+2|32h 40m|Manila|MIX
-2273|1|EVA Air|12:30a>8:20p+1|27h 50m||MIX
-2311|1|EVA Air|12:30a>12:00p+1|19h 30m|Taipei City|MIX
-2547|1|China Airlines|11:40p>1:30p+2|21h 50m|Taipei City|MIX
-4150|0|JAL|1:35p>5:35p+1|12h||
-4296|0|ANA|12:30p>4:30p+1|12h||`),
-  X("a","LAX","KIX",`
-2255|1|Philippine Airlines|12:10p>7:55a+2|27h 45m|Manila|MIX
-2276|1|EVA Air|12:30a>11:55a+1|19h 25m|Taipei City|MIX
-2335|2|Alaska and China Airlines. Operated by SkyWest Airlines as Alaska SkyWest|7:35p>11:35a+2|24h|San Francisco,Taipei City|MIX
-2687|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|MIX
-3018|1|Cathay Pacific|11:45p>3:10p+2|23h 25m|Hong Kong|MIX`),
-  X("a","LAX","ICN",`
-2254|1|EVA Air|12:30a>10:30a+1|18h|Taipei City|MIX
-2254|1|Philippine Airlines|12:10p>6:05a+2|25h 55m|Manila|MIX
-2555|1|China Airlines|11:40p>11:20a+2|19h 40m|Taipei City|MIX
-2584|0|Air Premia|10:50a>4:20p+1|13h 30m||
-2694|1|Air Canada|7:20a>4:10p+1|16h 50m|Vancouver|MIX
-2989|0|Air Premia|11:30p>4:50a+2|13h 20m||`),
-  X("b","LAX","TYO",`
-2203|1|Philippine Airlines|12:10p>2:10p+2|34h|Manila|MIX
-2470|1|Alaska and JAL|7:30a>5:20p+1|17h 50m|San Francisco|MIX
-2788|1|Alaska and JAL|9:25a>4:00p+1|14h 35m|San Francisco|MIX
-2975|1|American and JAL. Operated by SkyWest Airlines as American Eagle|9:37a>4:00p+1|14h 23m|San Francisco|MIX
-3823|0|ANA|12:30p>4:30p+1|12h||
-3853|0|ANA|5:00p>9:05p+1|12h 5m||`),
-  X("b","LAX","KIX",`
-2206|1|Philippine Airlines|12:10p>7:55a+2|27h 45m|Manila|MIX
-2406|2|Cathay Pacific|10:20p>2:45p+2|24h 25m|Hong Kong,Taipei City|MIX
-2410|2|Alaska and China Airlines. Operated by SkyWest Airlines as Alaska SkyWest|7:35p>11:35a+2|24h|San Francisco,Taipei City|MIX
-2687|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|MIX
-3018|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|
-5683|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("b","LAX","ICN",`
-2204|1|Philippine Airlines|12:10p>6:05a+2|25h 55m|Manila|MIX
-2359|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|MIX
-2554|1|China Airlines|11:40p>11:20a+2|19h 40m|Taipei City|MIX
-2914|0|Air Premia|10:50a>4:20p+1|13h 30m||
-2919|1|Air Canada|7:20a>4:10p+1|16h 50m|Vancouver|MIX`),
-  X("c","LAX","TYO",`
-2115|1|China Airlines|11:40p>4:35p+2|24h 55m|Taipei City|MIX
-2152|1|Philippine Airlines|12:10p>12:50p+2|32h 40m|Manila|MIX
-2152|1|Philippine Airlines|12:10p>2:10p+2|34h|Manila|MIX
-2311|1|EVA Air|12:30a>12:00p+1|19h 30m|Taipei City|MIX
-2380|1|Cathay Pacific|10:20p>2:10p+2|23h 50m|Hong Kong|MIX
-3919|0|American|10:40a>3:05p+1|12h 25m||
-3919|0|American|12:45a>5:05a+1|12h 20m||`),
-  X("c","LAX","KIX",`
-2118|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|MIX
-2155|1|Philippine Airlines|12:10p>7:55a+2|27h 45m|Manila|MIX
-2314|1|EVA Air|12:30a>11:55a+1|19h 25m|Taipei City|MIX
-2383|1|Cathay Pacific|10:20p>3:10p+2|24h 50m|Hong Kong|MIX
-2495|1|Air Canada|7:20a>5:40p+1|18h 20m|Vancouver|MIX
-3926|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("c","LAX","ICN",`
-2121|1|China Airlines|11:40p>11:20a+2|19h 40m|Taipei City|MIX
-2154|1|Philippine Airlines|12:10p>6:05a+2|25h 55m|Manila|MIX
-2292|1|EVA Air|12:30a>10:30a+1|18h|Taipei City|MIX
-2359|1|Cathay Pacific|12:05p>12:40a+2|20h 35m|Hong Kong|MIX
-2359|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|MIX
-2594|0|Air Premia|10:50a>4:20p+1|13h 30m||`),
-  X("c","SAN","TYO",`
-3545|1|American|7:44a>6:25p+1|18h 41m|Dallas|MIX`),
-  X("c","SAN","ICN",`
-2553|1|Delta|6:55p>5:45p+2|30h 50m|Seattle|MIX`),
-  X("c","SNA","TYO",`
-3628|1|Alaska and JAL|8:59a>3:30p+1|14h 31m|Seattle|MIX`),
-  X("c","SNA","ICN",`
-2608|2|Alaska and China Airlines|7:59p>11:20a+2|23h 21m|San Francisco,Taipei City|MIX
-2658|1|Delta|7:05p>5:45p+2|30h 40m|Seattle|MIX
-2735|1|American|6:39p>4:25p+2|29h 46m|Dallas|MIX
-2804|1|Delta|7:05p>4:20p+2|29h 15m|Salt Lake City|MIX
-2893|1|Delta|7:15a>5:45p+1|18h 30m|Seattle|MIX`),
-  X("c","ONT","TYO",`
-2475|1|China Airlines|11:50p>6:30p+2|26h 40m|Taipei City|MIX`),
-  X("c","ONT","ICN",`
-2653|1|Delta. Operated by SkyWest DBA Delta Connection|5:05p>4:20p+2|31h 15m|Salt Lake City|MIX
-2739|1|Delta. Operated by SkyWest DBA Delta Connection|5:47p>5:45p+2|31h 58m|Seattle|MIX
-3371|1|China Airlines|11:50p>7:15p+2|27h 25m|Taipei City|MIX
-3736|1|American|11:59p>4:25p+2|24h 26m|Dallas|MIX
-3919|1|United. Operated by SkyWest DBA United Express|6:53p>4:40a+2|17h 47m|San Francisco|MIX`)
-);
-
-const SPRING_BUS = build(
-  X("a","LAX","TYO",`
-5615|1|EVA Air|11:40a>12:00p+2|32h 20m|Taipei City|
-6150|2|Delta and China Southern|2:10p>1:35p+2|31h 25m|Vancouver,Guangzhou|MIX
-6670|1|EVA Air|12:30a>12:00p+1|19h 30m|Taipei City|
-7577|1|China Southern|11:00p>1:35p+2|22h 35m|Guangzhou|
-7942|1|Cathay Pacific|11:45p>1:10p+2|21h 25m|Hong Kong|
-10432|0|JAL|12:55p>4:40p+1|11h 45m||
-11290|0|United|12:05p>3:55p+1|11h 50m||`),
-  X("a","LAX","KIX",`
-5419|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-5617|1|EVA Air|11:40a>9:55a+2|30h 15m|Taipei City|
-5757|2|Alaska and China Airlines. Operated by SkyWest Airlines as Alaska SkyWest|7:35p>11:35a+2|24h|San Francisco,Taipei City|MIX
-6280|1|China Southern|11:00p>2:10p+2|23h 10m|Guangzhou|
-6317|1|Air Canada|7:20a>5:40p+1|18h 20m|Vancouver|`),
-  X("a","LAX","ICN",`
-5557|1|China Southern|11:00p>1:15p+2|22h 15m|Guangzhou|
-5595|1|EVA Air|11:40a>10:30a+2|30h 50m|Taipei City|
-6547|1|Air Canada|7:20a>4:10p+1|16h 50m|Vancouver|
-7524|1|Alaska and Delta|9:00a>5:45p+1|16h 45m|Seattle|MIX
-7530|0|Korean Air|12:00p>5:35p+1|13h 35m||
-7530|0|Korean Air|10:00p>3:00a+2|13h||`),
-  X("b","LAX","TYO",`
-7235|1|China Eastern and Shanghai Airlines|12:30p>12:30p+2|32h||
-7235|1|China Eastern|12:30p>1:30p+2|33h||
-7577|1|China Southern|11:00p>1:35p+2|22h 35m|Guangzhou|
-7745|1|Air Canada|7:20a>4:40p+1|17h 20m|Vancouver|
-7974|0|JAL|12:55p>4:40p+1|11h 45m||
-8449|0|ANA|12:30p>4:30p+1|12h||`),
-  X("b","LAX","KIX",`
-5317|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-5958|2|Alaska and China Airlines. Operated by SkyWest Airlines as Alaska SkyWest|7:35p>11:35a+2|24h|San Francisco,Taipei City|MIX
-6280|1|China Southern|11:00p>2:10p+2|23h 10m|Guangzhou|
-6621|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|
-9555|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("b","LAX","ICN",`
-5917|1|China Southern|11:00p>1:15p+2|22h 15m|Guangzhou|
-6663|0|Asiana Airlines|10:00a>3:35p+1|13h 35m||`),
-  X("c","LAX","TYO",`
-6277|1|China Southern|11:00p>1:35p+2|22h 35m|Guangzhou|
-6742|1|China Eastern and Shanghai Airlines|12:30p>12:30p+2|32h||MIX
-6915|1|EVA Air|12:30a>12:00p+1|19h 30m|Taipei City|
-10949|0|JAL|12:55p>4:40p+1|11h 45m||
-11881|0|American|10:40a>3:05p+1|12h 25m||`),
-  X("c","LAX","KIX",`
-5317|1|China Airlines|11:40p>11:35a+2|19h 55m|Taipei City|
-6280|1|China Southern|11:00p>2:10p+2|23h 10m|Guangzhou|
-6287|1|Air Canada|7:20a>5:40p+1|18h 20m|Vancouver|
-6621|1|Cathay Pacific|10:20p>12:45p+2|22h 25m|Hong Kong|
-6673|1|EVA Air|12:30a>11:55a+1|19h 25m|Taipei City|
-11893|0|JAL|2:35p>7:10p+1|12h 35m||`),
-  X("c","LAX","ICN",`
-5847|1|China Southern|11:00p>1:15p+2|22h 15m|Guangzhou|
-6663|0|Asiana Airlines|10:00a>3:35p+1|13h 35m||`),
-  X("a","SAN","TYO",`
-8424|2|Alaska and Air Canada|6:15a>4:40p+1|18h 25m|Seattle,Vancouver|MIX`),
-  X("a","SNA","TYO",`
-5894|2|Alaska and China Airlines|7:59p>1:30p+2|25h 31m|San Francisco,Taipei City|MIX
-6415|2|Alaska and EVA Air|7:13p>12:55p+2|25h 42m|Seattle,Taipei City|MIX
-7298|2|Alaska and EVA Air|7:59p>8:20p+2|32h 21m|San Francisco|MIX
-7299|2|Alaska and EVA Air|7:59p>12:00p+2|24h 1m|San Francisco,Taipei City|MIX
-8328|2|Alaska and Air Canada|6:45a>4:40p+1|17h 55m|Seattle,Vancouver|MIX`)
-);
-
-const SUMMER_ECO = build(
-  X("a","LAX","TYO",`
-1074|0|ZIPAIR Tokyo|10:25a>2:10p+1|11h 45m||
-1197|1|Cathay Pacific|1:25a>2:30p+1|21h 5m|Hong Kong|
-1209|0|United|11:00a>2:15p+1|11h 15m||
-1209|0|ANA|12:45p>4:30p+1|11h 45m||`),
-  X("a","LAX","KIX",`
-1200|1|Korean Air|12:30p>9:00p+1|16h 30m|Seoul|
-1285|1|Cathay Pacific|1:25a>3:10p+1|21h 45m|Hong Kong|
-1501|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("a","LAX","ICN",`
-1288|1|Cathay Pacific|1:25a>12:40p+1|19h 15m|Hong Kong|
-1519|0|Air Premia|10:50a>3:50p+1|13h||
-1836|0|Asiana Airlines|10:10a>3:20p+1|13h 10m||`),
-  X("b","LAX","TYO",`
-1074|0|ZIPAIR Tokyo|10:25a>2:10p+1|11h 45m||
-1259|0|ANA|12:45p>4:30p+1|11h 45m||`),
-  X("b","LAX","KIX",`
-1249|1|Korean Air|12:30p>9:00p+1|16h 30m|Seoul|
-1654|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("b","LAX","ICN",`
-1161|1|Cathay Pacific|1:20p>12:40p+2|31h 20m|Hong Kong|
-1519|0|Air Premia|10:50a>3:50p+1|13h||`),
-  X("c","LAX","TYO",`
-1073|0|ZIPAIR Tokyo|11:00a>2:10p+1|11h 10m||
-1149|0|Singapore Airlines|2:20p>5:50p+1|11h 30m||
-1259|0|Delta|10:40a>2:00p+1|11h 20m||`),
-  X("c","LAX","KIX",`
-1241|1|Cathay Pacific|1:25a>12:55p+1|19h 30m|Hong Kong|
-1281|1|Korean Air|1:00p>9:00p+1|16h|Seoul|
-1566|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("c","LAX","ICN",`
-1014|0|Air Premia|10:50a>3:50p+1|13h||
-1026|1|Cathay Pacific|1:25a>12:40p+1|19h 15m|Hong Kong|
-1330|0|Asiana Airlines|10:40a>3:20p+1|12h 40m||`),
-  X("d","LAX","TYO",`
-986|0|Singapore Airlines|2:20p>5:50p+1|11h 30m||
-1023|0|ZIPAIR Tokyo|11:00a>2:10p+1|11h 10m||
-1247|1|Cathay Pacific|1:25a>1:40p+1|20h 15m|Hong Kong|
-1247|1|Cathay Pacific|1:25a>1:55p+1|20h 30m|Hong Kong|
-1317|0|ANA|1:10p>4:30p+1|11h 20m||`),
-  X("d","LAX","KIX",`
-1347|1|Cathay Pacific|1:25a>12:55p+1|19h 30m|Hong Kong|
-1347|1|Cathay Pacific|1:20p>6:40a+2|25h 20m|Hong Kong|
-1396|0|JAL|3:00p>6:45p+1|11h 45m||
-1425|1|Korean Air|10:40a>6:30p+1|15h 50m|Seoul|
-1425|1|Korean Air|11:50p>11:20a+2|19h 30m|Seoul|
-1635|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("d","LAX","ICN",`
-1014|1|Cathay Pacific|1:25a>12:40p+1|19h 15m|Hong Kong|
-1194|0|Air Premia|10:50a>3:50p+1|13h||
-1604|1|EVA Air|1:15a>11:00a+1|17h 45m|Taipei City|
-1666|0|Korean Air|10:40a>3:20p+1|12h 40m||
-1666|0|Korean Air|1:00p>5:50p+1|12h 50m||`),
-  X("d","SAN","TYO",`
-1284|1|Delta|6:50a>4:20p+1|17h 30m|Seattle|
-1284|1|Delta|6:15a>2:00p+1|15h 45m|Los Angeles|
-1284|1|Delta|6:50a>2:20p+1|15h 30m|Seattle|
-1617|1|Alaska and JAL|9:00a>3:05p+1|14h 5m|San Francisco|
-1844|0|JAL|1:35p>4:45p+1|11h 10m||
-1571|2|Alaska and Cathay Pacific. Operated by SkyWest Airlines as Alaska SkyWest|8:59p>1:40p+2|24h 41m|San Francisco,Hong Kong|`),
-  X("d","SAN","ICN",`
-1122|1|Air Canada. Operated by Air Canada Rouge|8:30a>4:05p+1|15h 35m|Vancouver|
-1122|1|Air Canada. Operated by Air Canada Rouge|5:10p>4:05p+2|30h 55m|Vancouver|
-1258|1|Alaska|7:35a>5:30p+1|17h 55m|Seattle|
-1261|1|Delta and Korean Air. Operated by SkyWest DBA Delta Connection|10:00a>5:50p+1|15h 50m|Los Angeles|
-1261|1|Delta and Korean Air|6:50a>4:40p+1|17h 50m|Seattle|`),
-  X("d","SNA","TYO",`
-1258|2|Alaska and Cathay Pacific|7:59p>1:40p+2|25h 41m|San Francisco,Hong Kong|
-1462|1|Delta|7:15a>2:20p+1|15h 5m|Seattle|`),
-  X("d","SNA","ICN",`
-1237|2|Alaska and Cathay Pacific|8:02a>10:25p+1|22h 23m|Seattle,Hong Kong|
-1879|1|Delta|7:00a>3:20p+1|16h 20m|Salt Lake City|`),
-  X("d","ONT","TYO",`
-1457|2|Alaska and JAL|7:00a>3:55p+1|16h 55m|Portland,Vancouver|
-1574|1|Alaska|6:00a>4:00p+1|18h|Seattle|`),
-  X("d","ONT","ICN",`
-1639|1|China Airlines|12:55a>11:30a+1|18h 35m|Taipei City|
-1734|1|American|11:59p>3:45p+2|23h 46m|Dallas|`)
-);
-
-const SUMMER_PE = build(
-  X("a","LAX","TYO",`
-2353|1|Philippine Airlines|12:55p>1:40p+2|32h 45m|Manila|MIX
-2512|1|Alaska and JAL|9:00a>3:30p+1|14h 30m|Seattle|MIX
-2517|0|JAL|1:05p>4:35p+1|11h 30m||
-2643|0|United|11:00a>2:15p+1|11h 15m||`),
-  X("a","LAX","KIX",`
-2661|0|United|3:10p>6:50p+1|11h 40m||
-2667|1|American and JAL|12:50a>8:35a+1|15h 45m|Tokyo|MIX`),
-  X("a","LAX","ICN",`
-2622|1|China Airlines|12:05a>11:30a+1|19h 25m|Taipei City|MIX
-2884|0|Air Premia|10:50a>3:50p+1|13h||`),
-  X("b","LAX","TYO",`
-2400|1|Cathay Pacific|1:25a>1:40p+1|20h 15m|Hong Kong|
-2578|0|JAL|1:05p>4:35p+1|11h 30m||
-2708|0|ANA|12:45p>4:30p+1|11h 45m||`),
-  X("b","LAX","KIX",`
-2403|1|Cathay Pacific|1:25a>12:55p+1|19h 30m|Hong Kong|MIX
-3151|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("b","LAX","ICN",`
-2379|1|Cathay Pacific|1:25a>12:40p+1|19h 15m|Hong Kong|MIX
-2884|0|Air Premia|10:50a>3:50p+1|13h||`),
-  X("c","LAX","TYO",`
-2236|0|Singapore Airlines|2:20p>5:50p+1|11h 30m||
-2272|1|Air Canada|7:55p>2:55p+2|27h|Vancouver|MIX
-2377|1|Philippine Airlines|12:55p>1:00p+2|32h 5m|Manila|MIX
-2377|1|Philippine Airlines|12:55p>1:40p+2|32h 45m|Manila|MIX
-2409|0|JAL|1:30p>4:30p+1|11h||`),
-  X("c","LAX","KIX",`
-2279|1|Air Canada|7:55p>4:25p+2|28h 30m|Vancouver|MIX
-2556|0|JAL|3:00p>6:45p+1|11h 45m||
-2766|1|EVA Air|12:50a>10:10a+1|17h 20m|Taipei City|MIX
-2860|0|United|3:10p>6:50p+1|11h 40m||
-2871|1|United|7:15a>2:50p+1|15h 35m|San Francisco|MIX`),
-  X("c","LAX","ICN",`
-2084|0|Air Premia|10:50a>3:50p+1|13h||
-2268|1|Air Canada|6:30a>4:05p+1|17h 35m|Vancouver|MIX
-2278|1|United and Air Canada|8:20a>4:05p+1|15h 45m|Vancouver|MIX
-2379|1|Philippine Airlines|12:55p>5:55a+2|25h|Manila|MIX
-2584|1|EVA Air|1:15a>11:00a+1|17h 45m|Taipei City|MIX`),
-  X("d","LAX","TYO",`
-2350|1|Cathay Pacific|1:25a>1:40p+1|20h 15m|Hong Kong|
-2350|1|Cathay Pacific and JAL|1:25a>3:55p+1|22h 30m|Hong Kong|MIX
-2350|1|Cathay Pacific|1:25a>1:55p+1|20h 30m|Hong Kong|
-2368|1|EVA Air|1:15a>8:20p+1|27h 5m||MIX
-2543|0|Singapore Airlines|2:20p>5:50p+1|11h 30m||
-2680|0|JAL|1:30p>4:30p+1|11h||`),
-  X("d","LAX","KIX",`
-2353|1|Cathay Pacific|1:25a>12:55p+1|19h 30m|Hong Kong|MIX
-2517|1|EVA Air|12:50a>10:10a+1|17h 20m|Taipei City|MIX
-2688|1|Air Canada|7:55p>4:25p+2|28h 30m|Vancouver|MIX
-2801|0|United|3:10p>6:50p+1|11h 40m||
-2806|1|United|7:15a>2:50p+1|15h 35m|San Francisco|MIX
-2845|0|JAL|3:00p>6:45p+1|11h 45m||`),
-  X("d","LAX","ICN",`
-2329|1|Cathay Pacific|1:25a>12:40p+1|19h 15m|Hong Kong|MIX
-2348|1|EVA Air|1:15a>11:00a+1|17h 45m|Taipei City|MIX
-2444|0|Air Premia|10:50a>3:50p+1|13h||
-2528|1|United and Air Canada|8:20a>4:05p+1|15h 45m|Vancouver|MIX
-3793|1|United|9:35p>4:20a+2|14h 45m|San Francisco|MIX`),
-  X("d","SAN","TYO",`
-2492|1|Delta|6:15a>2:00p+1|15h 45m|Los Angeles|MIX
-2936|0|JAL|1:35p>4:45p+1|11h 10m||`),
-  X("d","SAN","ICN",`
-2413|1|Delta|6:15a>3:20p+1|17h 5m|Salt Lake City|MIX
-2518|1|Air Canada. Operated by Air Canada Rouge|8:30a>4:05p+1|15h 35m|Vancouver|MIX
-2580|2|Delta and China Airlines. Operated by SkyWest Airlines|7:30p>11:30a+2|24h|Los Angeles,Taipei City|MIX
-2580|2|Alaska and China Airlines. Operated by SkyWest Airlines as Alaska SkyWest|8:59p>11:30a+2|22h 31m|San Francisco,Taipei City|MIX
-2613|1|Delta|6:50a>4:50p+1|18h|Seattle|MIX`),
-  X("d","SNA","TYO",`
-2616|1|Alaska and JAL|8:02a>3:30p+1|15h 28m|Seattle|MIX`),
-  X("d","SNA","ICN",`
-2622|2|Alaska and China Airlines|7:59p>11:30a+2|23h 31m|San Francisco,Taipei City|MIX`),
-  X("d","ONT","TYO",`
-2367|1|China Airlines|12:55a>1:15p+1|20h 20m|Taipei City|MIX
-2731|1|Alaska and JAL|6:00a>3:30p+1|17h 30m|Seattle|MIX
-2905|1|Delta. Operated by SkyWest DBA Delta Connection|7:00a>2:20p+1|15h 20m|Seattle|MIX
-2905|1|American|11:59p>2:20p+2|22h 21m|Dallas|MIX
-2945|1|American and JAL|5:44a>3:20p+1|17h 36m|Dallas|MIX`),
-  X("d","ONT","ICN",`
-2769|1|Delta|6:00a>3:20p+1|17h 20m|Salt Lake City|MIX`)
-);
-
-const SUMMER_BUS = build(
-  X("a","LAX","TYO",`
-3982|0|ZIPAIR Tokyo|10:25a>2:10p+1|11h 45m||
-5120|1|Asiana Airlines|10:10a>9:00p+1|18h 50m|Seoul|
-7298|0|JAL|1:05p>4:35p+1|11h 30m||`),
-  X("a","LAX","KIX",`
-4742|1|Philippine Airlines|11:00p>7:35p+2|28h 35m|Manila|
-5123|1|Asiana Airlines|10:10a>6:30p+1|16h 20m|Seoul|
-7918|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("a","LAX","ICN",`
-5308|1|Philippine Airlines|12:55p>5:55a+2|25h|Manila|
-6806|0|Asiana Airlines|10:10a>3:20p+1|13h 10m||`),
-  X("b","LAX","TYO",`
-3982|0|ZIPAIR Tokyo|10:25a>2:10p+1|11h 45m||
-4739|1|Philippine Airlines|12:55p>1:00p+2|32h 5m|Manila|
-7904|0|United|11:00a>2:15p+1|11h 15m||`),
-  X("b","LAX","KIX",`
-4742|1|Philippine Airlines|12:55p>2:10p+2|33h 15m|Manila|
-5123|1|Asiana Airlines|11:30p>9:00a+2|17h 30m|Seoul|`),
-  X("b","LAX","ICN",`
-4718|1|Philippine Airlines|12:55p>5:55a+2|25h|Manila|
-6806|0|Asiana Airlines|10:10a>3:20p+1|13h 10m||`),
-  X("c","LAX","TYO",`
-3832|0|ZIPAIR Tokyo|11:00a>2:10p+1|11h 10m||
-4739|1|Philippine Airlines|11:00p>1:00p+2|22h|Manila|
-7214|0|American|12:50a>4:45a+1|11h 55m||`),
-  X("c","LAX","KIX",`
-4742|1|Philippine Airlines|11:00p>2:10p+2|23h 10m|Manila|
-5123|1|Asiana Airlines|10:40a>6:30p+1|15h 50m|Seoul|`),
-  X("c","LAX","ICN",`
-5308|1|Philippine Airlines|12:55p>5:55a+2|25h|Manila|
-6806|0|Asiana Airlines|10:40a>3:20p+1|12h 40m||`),
-  X("d","LAX","TYO",`
-3477|0|ZIPAIR Tokyo|11:00a>2:10p+1|11h 10m||
-4638|1|Philippine Airlines|11:00p>8:20p+2|29h 20m|Manila|
-4638|1|Philippine Airlines|11:00p>1:40p+2|22h 40m|Manila|
-5383|1|WestJet|7:30a>4:20p+1|16h 50m|Calgary|MIX
-6479|0|JAL|1:30p>4:30p+1|11h||`),
-  X("d","LAX","KIX",`
-4641|1|Philippine Airlines|12:55p>2:10p+2|33h 15m|Manila|
-4641|1|Philippine Airlines|11:00p>7:35p+2|28h 35m|Manila|
-5645|1|EVA Air|12:50a>10:10a+1|17h 20m|Taipei City|
-5645|1|EVA Air|1:15a>12:10p+1|18h 55m|Taipei City|
-5813|1|Air Canada|7:55p>4:25p+2|28h 30m|Vancouver|
-6952|0|JAL|3:00p>6:45p+1|11h 45m||
-6952|0|United|3:10p>6:50p+1|11h 40m||`),
-  X("d","LAX","ICN",`
-4618|1|Philippine Airlines|12:55p>5:55a+2|25h|Manila|
-5192|1|Air Canada|6:30a>4:05p+1|17h 35m|Vancouver|
-6208|1|Singapore Airlines|11:30p>10:20p+2|30h 50m|Singapore|
-6987|2|Singapore Airlines|2:20p>9:50a+2|27h 30m|Tokyo,Singapore|
-7164|0|Korean Air|10:40a>3:20p+1|12h 40m||
-7164|0|Korean Air|1:00p>5:50p+1|12h 50m||`),
-  X("d","SAN","TYO",`
-5383|1|WestJet|3:30p>4:20p+2|32h 50m|Calgary|MIX
-6132|2|Alaska and Cathay Pacific. Operated by SkyWest Airlines as Alaska SkyWest|8:59p>1:40p+2|24h 41m|San Francisco,Hong Kong|MIX
-6328|1|Air Canada. Operated by Air Canada Rouge|8:30a>2:55p+1|14h 25m|Vancouver|
-6753|1|Alaska and JAL. Operated by SkyWest Airlines as Alaska SkyWest|9:00a>4:30p+1|15h 30m|San Francisco|MIX
-6753|1|Alaska and JAL|7:35a>3:30p+1|15h 55m|Seattle|
-6758|0|JAL|1:35p>4:45p+1|11h 10m||`),
-  X("d","SAN","ICN",`
-5621|1|Alaska and Korean Air|7:35a>4:40p+1|17h 5m|Seattle|MIX`),
-  X("d","SNA","TYO",`
-6133|2|Alaska and Cathay Pacific|7:59p>1:40p+2|25h 41m|San Francisco,Hong Kong|MIX`),
-  X("d","ONT","TYO",`
-5930|1|China Airlines|12:55a>1:15p+1|20h 20m|Taipei City|`)
-);
-
-const WINTER_BUS = build(
-  X("a","LAX","TYO",`
-9767|1|Alaska|7:00a>5:15p+1|17h 15m|Honolulu|MIX
-9869|1|Philippine Airlines|10:05p>12:50p+2|21h 45m|Manila|
-10343|1|Asiana Airlines|9:00a>8:20p+1|18h 20m|Seoul|
-11875|0|United|11:05a>3:55p+1|11h 50m||`),
-  X("a","LAX","KIX",`
-9872|1|Philippine Airlines|10:05p>1:45p+2|22h 40m|Manila|
-10006|1|Asiana Airlines|9:00a>6:30p+1|16h 30m|Seoul|`),
-  X("a","LAX","ICN",`
-8568|1|Philippine Airlines|3:10p>6:05a+2|21h 55m|Manila|
-11254|0|Korean Air|11:00a>5:35p+1|13h 35m||`),
-  X("b","LAX","TYO",`
-6559|1|Asiana Airlines|9:00a>11:25p+1|21h 25m|Seoul|
-6779|2|United|9:00a>10:50p+1|20h 50m|Honolulu,Guam|MIX
-7250|1|United|10:32p>3:05p+2|23h 33m|San Francisco|MIX
-7525|0|United|11:30a>4:30p+1|12h||
-7861|1|Korean Air|11:00a>10:50p+1|18h 50m|Seoul|
-9734|0|American|9:55a>3:05p+1|12h 10m||`),
-  X("b","LAX","KIX",`
-6562|1|Asiana Airlines|11:50p>9:15a+2|16h 25m|Seoul|
-6562|1|Asiana Airlines|9:00a>8:35p+1|18h 35m|Seoul|
-6604|1|Asiana Airlines and Korean Air|9:00a>10:40p+1|20h 40m|Seoul|
-7263|1|United|10:32p>4:45p+2|25h 13m|San Francisco|MIX
-7545|1|United and ANA. Operated by ANA Wings|11:30a>7:30p+1|15h|Tokyo|MIX
-9741|0|JAL|1:30p>7:10p+1|12h 40m||`),
-  X("b","LAX","ICN",`
-7179|1|United|10:32p>4:15p+2|24h 43m|San Francisco|MIX
-7329|1|United|7:25a>4:15p+1|15h 50m|San Francisco|MIX
-7477|1|Alaska and Korean Air|6:00a>3:55p+1|16h 55m|Seattle|MIX
-7478|1|Delta and Korean Air|7:35a>5:40p+1|17h 5m|San Francisco|
-7478|1|Delta and Korean Air|5:50p>5:10a+2|18h 20m|Las Vegas|
-8041|0|Asiana Airlines|9:00a>3:35p+1|13h 35m||
-8041|0|Asiana Airlines|11:50p>6:10a+2|13h 20m||`),
-  X("c","LAX","TYO",`
-7180|1|Fiji Airways|10:35p>6:35a+3|39h|Nadi|
-8965|1|EVA Air|11:00p>12:00p+2|20h|Taipei City|
-10075|0|United|11:05a>3:55p+1|11h 50m||`),
-  X("c","LAX","KIX",`
-8968|1|EVA Air|11:00p>11:55a+2|19h 55m|Taipei City|
-9042|1|Asiana Airlines|9:00a>6:30p+1|16h 30m|Seoul|`),
-  X("c","LAX","ICN",`
-7818|1|Philippine Airlines|11:10a>6:05a+2|25h 55m|Manila|
-10494|0|Korean Air|11:00a>5:35p+1|13h 35m||`),
-  X("b","SAN","TYO",`
-7595|2|United and ANA|7:10p>7:15p+2|31h 5m|Denver,Seattle|MIX
-7595|2|United|7:43p>4:30p+2|27h 47m|San Francisco,Los Angeles|MIX
-7606|1|United|4:45p>3:55p+2|30h 10m|Los Angeles|MIX
-7995|1|United|6:45a>3:35p+1|15h 50m|Denver|MIX
-8584|1|Delta. Operated by SkyWest DBA Delta Connection|4:15p>3:20p+2|30h 5m|Los Angeles|MIX
-12914|0|JAL|11:45a>4:45p+1|12h||`),
-  X("b","SAN","ICN",`
-9122|1|Alaska and Korean Air|5:01p>5:10a+2|19h 9m|Las Vegas|MIX`)
-);
-
-const COVER = {
-  std: "LAX to Tokyo, Osaka and Seoul on every date pair. SAN, SNA and ONT to Tokyo and Seoul on one date pair.",
-  busLight: "LAX to Tokyo, Osaka and Seoul on every date pair. Other airports were only spot-checked because the LAX fares are already so far over budget."
-};
+// Rows read from Google Flights: [dates, from, to, airline, stops, via, outbound, duration, price, whole trip in this cabin]
+const R = {"spring-eco":[["a","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 10:15p +1","18h 45m",782,true],["a","LAX","PKX","China Eastern / Shanghai Airlines",1,"","12:30p → 9:00a +2","29h 30m",782,true],["a","LAX","PKX","China Eastern / CUA",1,"Shanghai","12:30p → 10:55a +2","31h 25m",804,true],["a","LAX","PVG","Sichuan Airlines",1,"CTU","10:30p → 10:30a +2","21h",842,true],["a","LAX","SHA","Air China / Shenzhen",1,"SZX","9:55p → 10:25a +2","21h 30m",853,true],["a","LAX","ICN","Air Premia",0,"","10:50a → 4:20p +1","13h 30m",879,true],["a","LAX","ICN","Korean Air",0,"","11:50p → 4:50a +2","13h",906,true],["a","LAX","ICN","Korean Air",0,"","10:00a → 3:35p +1","13h 35m",906,true],["a","LAX","ICN","Korean Air",0,"","12:00p → 5:35p +1","13h 35m",906,true],["a","LAX","ICN","Korean Air",0,"","10:00p → 3:00a +2","13h",906,true],["a","ONT","ICN","Delta",1,"SEA","7:05a → 5:45p +1","18h 40m",918,true],["a","ONT","ICN","Delta / Korean Air",1,"SEA","7:05a → 3:55p +1","16h 50m",922,true],["a","LAX","PVG","Cathay Pacific",1,"HKG","12:05p → 11:55p +1","20h 50m",934,true],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","12:05p → 1:40a +2","22h 35m",940,true],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","10:20p → 1:40a +3","36h 20m",940,true],["a","LAX","PVG","China Eastern",0,"","12:30p → 5:45p +1","14h 15m",951,true],["a","LAX","PVG","Cathay Pacific",1,"HKG","11:45p → 11:35a +2","20h 50m",972,true],["a","ONT","ICN","United",1,"SFO","9:07a → 4:15p +1","15h 8m",1125,true],["a","ONT","PVG","Alaska / ANA",2,"SEA","6:00a → 1:15a +2","28h 15m",1130,true],["a","SAN","ICN","Alaska / Cathay Pacific",2,"SFO, HKG","7:58a → 12:40a +2","24h 42m",1194,true],["a","SAN","PVG","Air Canada",1,"YVR","4:45p → 4:00p +2","32h 15m",1226,true],["a","SAN","ICN","Delta",1,"SEA","7:20a → 5:45p +1","18h 25m",1257,true],["a","SAN","ICN","Delta / Korean Air",1,"SEA","7:20a → 3:55p +1","16h 35m",1261,true],["a","SAN","SHA","Alaska / Cathay Pacific",2,"SFO, HKG","6:00p → 12:20p +2","27h 20m",1284,true],["a","ONT","PVG","China Airlines",1,"TPE","11:50p → 10:50a +2","20h",1363,true],["a","SAN","PVG","American",1,"DFW","4:32p → 4:50p +2","33h 18m",1369,true],["a","ONT","PVG","American",1,"DFW","11:59p → 4:50p +2","25h 51m",1412,true],["a","ONT","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:22p → 12:40p +2","27h 18m",1851,true],["a","ONT","PKX","United / Air China",2,"SFO, ICN","9:07a → 11:00p +1","22h 53m",1876,true],["a","SAN","PKX","Alaska / Cathay Pacific / Air China",2,"SFO, HKG","6:00p → 11:25a +2","26h 25m",1926,true],["a","ONT","PKX","United / Air China",2,"SFO, HKG","6:22p → 11:25a +2","26h 3m",2076,true],["a","SAN","PKX","United / Cathay Pacific / Air China",2,"SFO, HKG","6:24p → 11:25a +2","26h 1m",2101,true],["a","SAN","PKX","United / Air China",2,"SFO, ICN","7:23a → 11:00p +1","24h 37m",3030,true]],"summer-eco":[["d","LAX","SHA","Cathay Pacific",1,"HKG","1:20p → 12:05p +2","31h 45m",1022,true],["c","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",1026,true],["d","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",1059,true],["d","LAX","PVG","Cathay Pacific",1,"HKG","1:20p → 11:55p +1","19h 35m",1065,true],["d","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 11:05a +1","18h 40m",1103,true],["d","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",1107,true],["d","SAN","PVG","Air Canada",1,"YVR","5:10p → 2:05p +2","29h 55m",1148,true],["a","LAX","ICN","WestJet",1,"YYC","6:05p → 6:45p +2","32h 40m",1152,true],["a","LAX","PKX","Royal Air Maroc",1,"CMN","10:20a → 11:25a +2","34h 5m",1170,true],["b","LAX","PKX","Royal Air Maroc",1,"CMN","10:20a → 11:25a +2","34h 5m",1170,true],["a","LAX","SHA","ANA",1,"","12:45p → 12:15p +2","32h 30m",1177,true],["a","LAX","PVG","ANA",1,"Tokyo","12:45p → 11:40a +2","31h 55m",1178,true],["a","LAX","PVG","Air Canada",1,"YVR","7:55p → 2:05p +2","27h 10m",1184,true],["d","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",1194,true],["a","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 7:05p +1","25h 40m",1238,true],["b","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 7:05p +1","25h 40m",1240,true],["a","LAX","PVG","Air Canada",1,"YVR","6:30a → 2:05p +1","16h 35m",1244,true],["d","SAN","ICN","Alaska",1,"SEA","7:35a → 5:30p +1","17h 55m",1257,true],["d","SAN","ICN","Delta / Korean Air",1,"LAX","10:00a → 5:50p +1","15h 50m",1261,true],["d","SAN","ICN","Delta / Korean Air",1,"SEA","6:50a → 4:40p +1","17h 50m",1261,true],["a","LAX","PKX","WestJet / China Eastern",2,"YVR, Shanghai","12:10p → 12:05a +3","44h 55m",1275,true],["c","LAX","PVG","Air Canada",1,"YVR","6:30a → 2:05p +1","16h 35m",1278,true],["b","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",1280,true],["b","LAX","SHA","Cathay Pacific",1,"HKG","1:20p → 12:05p +2","31h 45m",1280,true],["a","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",1288,true],["c","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",1302,true],["a","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",1332,true],["a","LAX","PVG","ANA",1,"","12:45p → 12:45a +2","21h",1338,true],["c","LAX","PVG","China Eastern",0,"","12:30p → 5:15p +1","13h 45m",1358,true],["d","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",1366,true],["b","LAX","PVG","Cathay Pacific",1,"HKG","1:20p → 11:55p +1","19h 35m",1384,true],["c","LAX","PVG","Cathay Pacific",1,"HKG","1:20p → 11:55p +1","19h 35m",1384,true],["c","LAX","SHA","Cathay Pacific",1,"HKG","1:20p → 12:05p +2","31h 45m",1384,true],["b","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",1391,true],["c","LAX","PVG","Air Canada",1,"YVR","7:55p → 2:05p +2","27h 10m",1405,true],["b","LAX","ICN","WestJet",1,"YYC","6:05p → 6:45p +2","32h 40m",1414,true],["b","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",1418,true],["d","LAX","PVG","Air Canada",1,"YVR","6:30a → 2:05p +1","16h 35m",1429,true],["b","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 11:05a +1","18h 40m",1430,true],["c","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",1449,true],["d","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",1484,true],["a","LAX","PVG","China Eastern",0,"","12:30p → 5:15p +1","13h 45m",1522,true],["b","LAX","PVG","China Eastern",0,"","12:30p → 5:15p +1","13h 45m",1522,true],["c","LAX","ICN","WestJet",1,"YYC","6:05p → 6:45p +2","32h 40m",1529,true],["a","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",1533,true],["c","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",1575,true],["c","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",1577,true],["d","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",1604,true],["d","ONT","ICN","China Airlines",1,"TPE","12:55a → 11:30a +1","18h 35m",1638,true],["c","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",1647,true],["b","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",1655,true],["a","LAX","ICN","WestJet / China Airlines",2,"YVR, TPE","12:10p → 11:30a +2","31h 20m",1659,true],["d","LAX","ICN","Korean Air",0,"","11:50p → 4:40a +2","12h 50m",1666,true],["d","LAX","ICN","Korean Air",0,"","10:40a → 3:20p +1","12h 40m",1666,true],["d","ONT","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",1673,true],["d","ONT","ICN","Alaska",1,"SEA","6:00a → 5:30p +1","19h 30m",1678,true],["d","ONT","ICN","Delta",1,"SLC","6:00a → 3:20p +1","17h 20m",1684,true],["a","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",1693,true],["b","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",1693,true],["d","ONT","PVG","American",1,"DFW","11:59p → 3:20p +2","24h 21m",1704,true],["d","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",1711,true],["a","LAX","ICN","China Airlines",1,"TPE","12:05a → 11:30a +1","19h 25m",1721,true],["b","LAX","ICN","China Airlines",1,"TPE","12:05a → 11:30a +1","19h 25m",1721,true],["d","ONT","PVG","Alaska / China Airlines",2,"SEA, TPE","7:15p → 10:50a +2","24h 35m",1724,true],["d","SAN","PVG","American",1,"DFW","6:45p → 3:20p +2","29h 35m",1728,true],["d","SAN","PVG","Alaska / Cathay Pacific",2,"SEA, HKG","7:35a → 8:15p +1","21h 40m",1733,true],["d","ONT","PKX","China Airlines / China Southern",2,"TPE, HKG","12:55a → 4:55p +1","25h",1807,true],["a","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",1819,true],["b","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",1894,true],["b","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",1907,true],["c","LAX","ICN","Korean Air",0,"","10:40a → 3:20p +1","12h 40m",1916,true],["c","LAX","ICN","Korean Air",0,"","1:00p → 5:50p +1","12h 50m",1916,true],["b","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",2034,true],["d","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2077,false],["d","ONT","PKX","American / Air China",2,"DFW, Shanghai","11:59p → 7:40p +2","28h 41m",2090,true],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",2165,true],["a","LAX","ICN","Korean Air",0,"","10:10a → 3:20p +1","13h 10m",2266,true],["b","LAX","ICN","Korean Air",0,"","10:10a → 3:20p +1","13h 10m",2266,true],["b","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2295,true],["c","LAX","PKX","United / Air China",2,"SFO, ICN","7:15a → 11:10p +1","24h 55m",2512,true],["d","ONT","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:53p → 1:30p +2","27h 37m",2555,true],["d","LAX","PKX","Lufthansa / Air China",1,"FRA","6:40p → 10:45a +2","25h 5m",2579,true],["c","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2610,true],["d","SAN","PKX","Air Canada / China Southern",2,"YVR, HKG","5:10p → 11:50a +2","27h 40m",2610,true],["d","LAX","PKX","United / Hong Kong Airlines",1,"HKG","11:55p → 1:30p +2","22h 35m",3034,true],["d","SAN","PKX","United / Hong Kong Airlines",2,"LAX, HKG","8:50p → 1:30p +2","25h 40m",3268,true],["d","SAN","PKX","United / Air China",2,"SFO, ICN","7:20a → 11:10p +1","24h 50m",3293,true]],"spring-pe":[["a","LAX","ICN","Air Premia",0,"","10:50a → 4:20p +1","13h 30m",2034,true],["a","LAX","ICN","China Airlines",1,"TPE","11:40p → 11:20a +2","19h 40m",2120,false],["a","LAX","ICN","Delta",1,"SEA","9:59a → 5:45p +1","15h 46m",2120,false],["a","ONT","ICN","Delta",1,"SEA","7:05a → 5:45p +1","18h 40m",2140,false],["a","LAX","PVG","Philippine",1,"MNL","12:10p → 12:40a +2","21h 30m",2156,false],["a","LAX","PVG","China Airlines",1,"TPE","11:40p → 10:50a +2","20h 10m",2176,true],["a","ONT","PVG","China Airlines",1,"TPE","11:50p → 10:50a +2","20h",2218,true],["a","LAX","ICN","EVA Air",1,"TPE","12:30a → 10:30a +1","18h",2244,false],["a","LAX","ICN","Philippine",1,"MNL","12:10p → 6:05a +2","25h 55m",2247,false],["a","LAX","SHA","EVA Air",1,"","12:30a → 4:30p +1","25h",2277,false],["a","SAN","ICN","Alaska / China Airlines",2,"SFO, TPE","6:00p → 11:20a +2","25h 20m",2317,false],["a","LAX","SHA","EVA Air / Cathay Pacific",2,"TPE, HKG","11:40a → 8:55p +2","42h 15m",2371,false],["a","SAN","ICN","Delta / China Airlines",2,"LAX, TPE","7:37p → 11:20a +2","23h 43m",2386,false],["a","ONT","PVG","China Airlines / Cathay Pacific",2,"TPE, HKG","11:50p → 1:30p +2","22h 40m",2387,false],["a","LAX","PVG","EVA Air",1,"TPE","12:30a → 12:05p +1","20h 35m",2428,true],["a","SAN","PVG","Delta / China Airlines",2,"LAX, TPE","7:37p → 10:50a +2","24h 13m",2442,false],["a","LAX","PKX","EVA Air / China Southern",2,"TPE, HKG","12:30a → 5:20p +1","25h 50m",2519,false],["a","SAN","PVG","American",1,"DFW","4:32p → 4:50p +2","33h 18m",2586,false],["a","ONT","PVG","American",1,"DFW","11:59p → 4:50p +2","25h 51m",2622,false],["a","SAN","ICN","Delta",1,"SEA","7:20a → 5:45p +1","18h 25m",2637,false],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","12:05p → 1:40a +2","22h 35m",2751,false],["a","LAX","PKX","Cathay Pacific / Air China",1,"HKG","11:45p → 11:25a +2","20h 40m",2751,false],["a","SAN","PVG","British Airways",1,"LHR","7:00p → 9:10a +3","47h 10m",3007,true],["a","ONT","ICN","Alaska / Philippine",2,"HNL, MNL","7:01a → 6:05a +2","31h 4m",3043,false],["a","SAN","PKX","Alaska / Cathay Pacific / Air China",2,"SFO, HKG","6:00p → 11:25a +2","26h 25m",3295,false],["a","ONT","ICN","China Airlines",1,"TPE","11:50p → 7:15p +2","27h 25m",3370,false],["a","ONT","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:22p → 12:40p +2","27h 18m",4496,false],["a","ONT","PKX","United / Air China",2,"SFO, ICN","9:07a → 11:00p +1","22h 53m",4521,false],["a","ONT","PKX","United / Air China",2,"SFO, HKG","6:22p → 11:25a +2","26h 3m",4721,false],["a","SAN","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:24p → 12:40p +2","27h 16m",4821,false],["a","SAN","PKX","United / Air China",2,"SFO, ICN","7:23a → 11:00p +1","24h 37m",4846,false],["a","LAX","PKX","Cathay Pacific / China Southern",1,"HKG","11:45p → 11:25a +2","20h 40m",7082,false]],"summer-pe":[["c","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",2084,true],["c","SAN","PVG","Alaska / Philippine",2,"HNL, MNL","5:35p → 2:55p +3","54h 20m",2187,false],["d","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",2230,false],["d","LAX","ICN","Air Canada",1,"YVR","7:55p → 4:05p +2","28h 10m",2230,false],["d","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",2240,false],["c","SAN","ICN","Alaska / Philippine",2,"HNL, MNL","5:35p → 5:55a +3","44h 20m",2242,false],["c","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",2268,false],["c","SAN","ICN","Air Canada",1,"YVR","8:30a → 4:05p +1","15h 35m",2268,false],["c","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",2278,false],["d","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",2329,false],["d","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",2329,false],["c","LAX","PVG","Philippine",1,"MNL","12:55p → 2:55p +2","35h",2331,false],["d","LAX","PVG","Philippine",1,"MNL","12:55p → 2:55p +2","35h",2331,false],["a","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 7:05p +1","25h 40m",2379,false],["b","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",2379,false],["c","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",2379,false],["d","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 11:05a +1","18h 40m",2379,false],["d","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",2379,false],["d","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2379,false],["a","LAX","PVG","Philippine",1,"MNL","12:55p → 2:55p +2","35h",2431,false],["c","SAN","ICN","Delta",1,"SLC","6:15a → 3:20p +1","17h 5m",2438,false],["d","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",2444,true],["d","LAX","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",2455,true],["a","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",2479,false],["b","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",2479,false],["b","LAX","PVG","British Airways",1,"LHR","3:45p → 7:55a +2","25h 10m",2482,true],["c","LAX","PVG","British Airways",1,"LHR","3:45p → 7:55a +2","25h 10m",2530,true],["c","SAN","PVG","British Airways",1,"LHR","7:40p → 7:55a +3","45h 15m",2530,true],["b","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",2572,false],["c","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",2572,false],["c","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",2617,true],["a","LAX","ICN","China Airlines",1,"TPE","12:05a → 11:30a +1","19h 25m",2621,false],["b","LAX","ICN","China Airlines",1,"TPE","12:05a → 11:30a +1","19h 25m",2621,false],["c","ONT","ICN","Delta",1,"SLC","6:00a → 3:20p +1","17h 20m",2630,false],["c","ONT","ICN","Delta",1,"SLC","5:05p → 3:20p +2","30h 15m",2636,false],["a","LAX","SHA","EVA Air",1,"","12:20p → 4:30p +2","37h 10m",2643,false],["a","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",2643,false],["b","LAX","SHA","EVA Air",1,"","1:15a → 4:30p +1","24h 15m",2643,false],["b","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",2643,false],["c","LAX","SHA","EVA Air",1,"","1:15a → 4:30p +1","24h 15m",2643,false],["a","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",2653,false],["a","LAX","PVG","China Airlines",1,"TPE","12:05a → 10:50a +1","19h 45m",2712,true],["b","LAX","PVG","China Airlines",1,"TPE","12:05a → 10:50a +1","19h 45m",2712,true],["c","LAX","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",2712,true],["a","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",2744,true],["c","ONT","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",2759,true],["d","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",2781,true],["b","LAX","PVG","EVA Air",1,"TPE","1:15a → 12:05p +1","19h 50m",2818,true],["c","ONT","PVG","Alaska / China Airlines",2,"SEA, TPE","7:15p → 10:50a +2","24h 35m",2818,false],["b","LAX","PVG","Delta",1,"SEA","11:45a → 7:50p +1","17h 5m",2874,false],["a","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",2885,false],["b","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2885,false],["c","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",2885,false],["c","ONT","PVG","Delta",1,"SEA","11:55a → 7:50p +1","16h 55m",2897,false],["c","SAN","PVG","Delta",1,"LAX","10:00a → 4:55p +1","15h 55m",2933,false],["d","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",2950,false],["c","ONT","ICN","China Airlines",1,"TPE","12:55a → 11:30a +1","18h 35m",3005,false],["b","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",3122,true],["a","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",3184,true],["b","LAX","ICN","Air Premia",0,"","10:50a → 3:50p +1","13h",3184,true],["c","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",3290,false],["c","ONT","PKX","American / Air China",2,"DFW, Shanghai","11:59p → 7:40p +2","28h 41m",3495,false],["a","LAX","PKX","Cathay Pacific / Air China",1,"HKG","1:25a → 9:20p +1","28h 55m",3555,false],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",3555,false],["b","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",3555,false],["c","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",3555,false],["a","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",3570,false],["b","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",3570,false],["d","LAX","PKX","Lufthansa / Air China",1,"FRA","6:40p → 10:45a +2","25h 5m",3723,false],["a","LAX","PKX","United / Hong Kong Airlines",1,"HKG","11:55p → 1:30p +2","22h 35m",4195,false],["a","LAX","PKX","United / Air China",1,"HKG","11:55p → 9:20p +2","30h 25m",4420,false],["d","LAX","PKX","United / Hong Kong Airlines",1,"HKG","11:55p → 1:30p +2","22h 35m",4681,false],["c","LAX","PKX","United / Hong Kong Airlines",1,"HKG","11:55p → 1:30p +2","22h 35m",4781,false],["c","LAX","PKX","United / Air China",2,"SFO, ICN","7:15a → 11:10p +1","24h 55m",4811,false],["c","SAN","PKX","United / Air China",2,"SFO, ICN","7:20a → 11:10p +1","24h 50m",5021,false],["b","LAX","PKX","United / Hong Kong Airlines",1,"HKG","11:55p → 1:30p +2","22h 35m",5066,false],["c","SAN","PKX","United / Hong Kong Airlines",2,"LAX, HKG","8:50p → 1:30p +2","25h 40m",5079,false],["b","LAX","PKX","United / Air China",2,"SFO, ICN","7:15a → 11:10p +1","24h 55m",5096,false],["c","SAN","PKX","Air Canada / China Southern",2,"YVR, HKG","5:10p → 11:50a +2","27h 40m",5256,false],["c","ONT","PKX","United / Air China",2,"SFO, ICN","8:00a → 11:10p +1","24h 10m",5739,false],["c","ONT","PKX","China Airlines / China Eastern",2,"TPE, ICN","12:55a → 4:50p +1","24h 55m",5910,false],["d","LAX","PKX","Cathay Pacific / China Southern",1,"HKG","1:25a → 11:50a +1","19h 25m",7382,false]],"spring-bus":[["a","LAX","SHA","United / Air China",2,"SFO, Beijing","10:32p → 10:55p +2","33h 23m",4709,true],["a","LAX","SHA","Air China / Shenzhen",1,"SZX","9:55p → 10:25a +2","21h 30m",4777,false],["a","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 11:20p +1","19h 50m",4809,true],["a","SAN","ICN","Alaska / Korean Air",1,"SEA","7:15a → 3:55p +1","16h 40m",4935,false],["a","SAN","ICN","Alaska / Korean Air",1,"SFO","7:58a → 5:40p +1","17h 42m",4935,false],["a","SAN","ICN","Alaska / Korean Air",1,"SFO","6:00p → 4:10a +2","18h 10m",4935,false],["a","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 10:15p +1","18h 45m",5084,true],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","12:05p → 1:40a +2","22h 35m",5394,false],["a","LAX","PVG","Cathay Pacific",1,"HKG","11:45p → 11:35a +2","20h 50m",5401,true],["a","LAX","PVG","Cathay Pacific",1,"HKG","12:05p → 11:55p +1","20h 50m",5401,true],["a","LAX","PVG","China Airlines",1,"TPE","11:40p → 10:50a +2","20h 10m",5451,true],["a","LAX","ICN","United / Air Canada",1,"YVR","8:18a → 4:10p +1","15h 52m",5451,true],["a","ONT","PVG","China Airlines",1,"TPE","11:50p → 10:50a +2","20h",5522,true],["a","LAX","ICN","EVA Air",1,"TPE","12:30a → 10:30a +1","18h",5595,true],["a","LAX","ICN","China Eastern",2,"Shanghai, NKG","12:30p → 11:15a +2","30h 45m",5756,true],["a","LAX","PVG","China Eastern",0,"","12:30p → 5:45p +1","14h 15m",5781,true],["a","ONT","ICN","Alaska / Air Canada",2,"SEA, YVR","6:00a → 4:10p +1","18h 10m",5924,false],["a","ONT","PVG","China Airlines / Cathay Pacific",2,"TPE, HKG","11:50p → 1:30p +2","22h 40m",6061,true],["a","ONT","ICN","China Airlines",1,"TPE","11:50p → 11:20a +2","19h 30m",6772,true],["a","LAX","PKX","Cathay Pacific / Air China",1,"HKG","11:45p → 11:25a +2","20h 40m",6780,false],["a","LAX","PKX","United / Air China",2,"SFO, ICN","7:20a → 11:00p +1","24h 40m",7235,false],["a","LAX","ICN","China Eastern",1,"Shanghai","12:30p → 11:55a +2","31h 25m",7280,true],["a","LAX","ICN","Korean Air",0,"","11:50p → 4:50a +2","13h",7314,true],["a","LAX","ICN","Korean Air",0,"","10:00a → 3:35p +1","13h 35m",7314,true],["a","ONT","ICN","Delta / Korean Air",1,"SEA","7:05a → 3:55p +1","16h 50m",7328,true],["a","ONT","PKX","United / Air China",2,"SFO, ICN","9:07a → 11:00p +1","22h 53m",7345,false],["a","SAN","PVG","Alaska / Cathay Pacific",2,"SEA, HKG","6:15a → 8:20p +1","23h 5m",7662,true],["a","ONT","SHA","Alaska / ANA",2,"SEA","6:00a → 12:25p +2","39h 25m",7673,false],["a","ONT","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:22p → 12:40p +2","27h 18m",7675,false],["a","SAN","PVG","Air Canada",1,"YVR","4:45p → 4:00p +2","32h 15m",7857,true],["a","SAN","PVG","Delta / China Airlines",2,"LAX, TPE","7:37p → 10:50a +2","24h 13m",8120,true],["a","SAN","PKX","Air Canada / China Southern",2,"YVR, HKG","4:45p → 11:25a +2","27h 40m",10191,true],["a","SAN","PKX","Air Canada / Air China",2,"YVR, HKG","4:45p → 11:25a +2","27h 40m",10196,true],["a","ONT","PKX","China Airlines / Cathay Pacific / China Eastern",2,"TPE, HKG","11:50p → 3:55p +2","25h 5m",11548,true],["a","SAN","PKX","Alaska / Cathay Pacific / Air China",2,"SFO, HKG","6:00p → 11:25a +2","26h 25m",11687,false]],"summer-bus":[["d","SAN","ICN","Delta",1,"SLC","6:15a → 3:20p +1","17h 5m",4292,false],["d","LAX","SHA","Cathay Pacific",1,"HKG","12:25a → 12:05p +1","20h 40m",4321,true],["d","LAX","PVG","ANA",1,"","1:20a → 11:40a +1","19h 20m",4332,true],["b","LAX","PKX","Cathay Pacific / Air China",1,"HKG","12:25a → 9:20p +1","29h 55m",4360,false],["c","LAX","PKX","Cathay Pacific / Air China",1,"HKG","12:25a → 9:20p +1","29h 55m",4360,false],["a","LAX","PVG","ANA",1,"Tokyo","5:15p → 12:45a +2","16h 30m",4362,true],["b","LAX","PVG","Cathay Pacific",1,"HKG","12:25a → 11:05a +1","19h 40m",4371,true],["b","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",4371,true],["b","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",4371,true],["c","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 11:05a +1","18h 40m",4371,true],["c","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",4371,true],["a","LAX","PVG","ANA",1,"","1:20a → 11:40a +1","19h 20m",4373,true],["b","LAX","PVG","ANA",1,"","1:20a → 11:40a +1","19h 20m",4373,true],["c","LAX","PVG","ANA",1,"","1:20a → 11:40a +1","19h 20m",4373,true],["d","SAN","ICN","Air Canada",1,"YVR","8:30a → 4:05p +1","15h 35m",4394,true],["d","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",4618,true],["d","SAN","ICN","Delta / Korean Air",1,"LAX","7:30p → 4:30a +2","17h",4692,true],["a","LAX","PKX","WestJet / China Eastern",2,"YVR, Shanghai","12:10p → 12:05a +3","44h 55m",5271,false],["c","LAX","PKX","WestJet / China Eastern",2,"YVR, Shanghai","12:10p → 12:05a +3","44h 55m",5271,false],["d","LAX","PKX","WestJet / China Eastern",2,"YVR, Shanghai","12:10p → 12:05a +3","44h 55m",5271,false],["d","SAN","SHA","American / Cathay Pacific",2,"DFW, HKG","4:33p → 12:05p +2","28h 32m",5275,true],["d","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",5311,true],["d","LAX","PVG","Cathay Pacific",1,"HKG","12:25a → 11:05a +1","19h 40m",5351,true],["d","LAX","SHA","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",5351,true],["d","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",5369,true],["a","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",5394,false],["b","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",5394,false],["a","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 12:05p +1","19h 40m",5401,true],["a","LAX","SHA","Cathay Pacific",1,"HKG","1:20p → 12:05p +2","31h 45m",5401,true],["b","LAX","PVG","Cathay Pacific",1,"HKG","1:25a → 11:05a +1","18h 40m",5401,true],["a","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",5451,true],["a","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",5451,true],["c","LAX","ICN","Air Canada",1,"YVR","6:30a → 4:05p +1","17h 35m",5451,true],["c","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",5479,true],["d","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",5479,true],["d","LAX","PVG","Philippine",1,"MNL","12:55p → 2:55p +2","35h",5483,true],["c","LAX","ICN","United / Air Canada",1,"YVR","8:20a → 4:05p +1","15h 45m",5506,true],["d","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",5623,true],["b","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",5706,true],["c","LAX","ICN","EVA Air",1,"TPE","1:15a → 11:00a +1","17h 45m",5706,true],["b","LAX","PKX","WestJet / China Eastern",2,"YVR, Shanghai","12:10p → 12:05a +3","44h 55m",5735,false],["d","ONT","ICN","Alaska / Air Canada",2,"SEA, YVR","6:00a → 4:05p +1","18h 5m",5823,false],["d","ONT","ICN","United / Air Canada",2,"SFO, YVR","6:00a → 4:05p +1","18h 5m",5851,true],["d","LAX","ICN","China Airlines",1,"TPE","12:55a → 11:30a +1","18h 35m",5860,true],["a","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",5898,true],["b","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",5898,true],["c","LAX","ICN","Philippine",1,"MNL","12:55p → 5:55a +2","25h",5898,true],["d","ONT","ICN","China Airlines",1,"TPE","12:55a → 11:30a +1","18h 35m",5936,true],["a","LAX","ICN","China Airlines",1,"TPE","12:05a → 11:30a +1","19h 25m",5946,true],["c","LAX","ICN","China Airlines",1,"TPE","12:55a → 11:30a +1","18h 35m",5946,true],["a","LAX","PVG","China Airlines",1,"TPE","12:05a → 10:50a +1","19h 45m",5961,true],["c","LAX","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",5961,true],["d","ONT","PVG","China Airlines",1,"TPE","12:55a → 10:50a +1","18h 55m",5970,true],["a","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",6056,true],["d","SAN","PVG","Air Canada",1,"YVR","5:10p → 2:05p +2","29h 55m",6147,true],["d","SAN","PVG","Air Canada / Korean Air",2,"YVR, ICN","8:30a → 8:10p +1","20h 40m",6155,true],["d","ONT","PVG","Alaska / China Airlines",2,"SEA, TPE","7:15p → 10:50a +2","24h 35m",6270,false],["b","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 12:05a +2","20h 35m",6519,true],["a","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",6547,true],["b","LAX","ICN","Cathay Pacific",1,"HKG","1:25a → 12:40p +1","19h 15m",6547,true],["a","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",6608,true],["b","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",6608,true],["c","LAX","PKX","Singapore",1,"SIN","11:30p → 6:35a +3","40h 5m",6620,true],["c","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",6780,false],["b","LAX","ICN","Alaska / Korean Air",1,"SEA","9:00a → 4:40p +1","15h 40m",6954,false],["b","LAX","ICN","Alaska / Delta",1,"SEA","9:00a → 4:50p +1","15h 50m",6954,false],["c","LAX","PVG","Korean Air",1,"ICN","1:00p → 8:10p +1","16h 10m",7058,true],["d","LAX","ICN","Korean Air",0,"","10:40a → 3:20p +1","12h 40m",7164,true],["d","LAX","ICN","Korean Air",0,"","11:30p → 4:30a +2","13h",7164,true],["a","LAX","ICN","Korean Air",0,"","11:50p → 5:00a +2","13h 10m",7314,true],["a","LAX","ICN","Korean Air",0,"","10:10a → 3:20p +1","13h 10m",7314,true],["b","LAX","ICN","Korean Air",0,"","10:10a → 3:20p +1","13h 10m",7314,true],["b","LAX","ICN","Korean Air",0,"","12:30p → 5:50p +1","13h 20m",7314,true],["c","LAX","ICN","Korean Air",0,"","11:50p → 4:40a +2","12h 50m",7314,true],["c","LAX","ICN","Korean Air",0,"","10:40a → 3:20p +1","12h 40m",7314,true],["d","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",7849,true],["c","LAX","PVG","Delta",0,"","12:50p → 4:55p +1","13h 5m",7889,true],["d","ONT","PVG","American",1,"DFW","11:59p → 3:20p +2","24h 21m",7974,false],["b","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",8349,true],["d","SAN","PKX","Air Canada / China Southern",2,"YVR, HKG","5:10p → 11:50a +2","27h 40m",8549,true],["a","LAX","PKX","Lufthansa / Air China",1,"FRA","6:40p → 10:45a +2","25h 5m",8739,true],["d","LAX","PKX","Lufthansa / Air China",1,"FRA","6:40p → 10:45a +2","25h 5m",8739,true],["a","LAX","PVG","Delta",0,"","12:10p → 4:55p +1","13h 45m",8809,true],["d","ONT","PKX","United / China Southern",2,"SFO","6:53p → 2:35p +2","28h 42m",8877,false],["d","ONT","PKX","United / Air China",2,"SFO, ICN","8:00a → 11:10p +1","24h 10m",8983,false],["d","LAX","PKX","Cathay Pacific / Hong Kong Express",1,"HKG","1:20p → 1:35a +2","21h 15m",9150,false],["d","ONT","PKX","United / Hong Kong Airlines",2,"SFO, HKG","6:53p → 1:30p +2","27h 37m",9313,false],["d","LAX","PKX","China Eastern",1,"Shanghai","12:30p → 11:20a +2","31h 50m",9711,true],["d","SAN","PKX","United / Air China",2,"SFO, ICN","7:20a → 11:10p +1","24h 50m",11493,false],["d","SAN","PKX","United / Hong Kong Airlines",2,"LAX, HKG","8:50p → 1:30p +2","25h 40m",11823,false]]};
+const COVER = { std: "LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities on one date pair." };
 const BUDGET_NOTE = "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.";
-
 // pick = [tag, price, to, from, note]
 const DATA = {
-  winter: {
-    eco: {
-      rows: ECO,
-      note: "LAX nonstops are the easiest trips, and JAL now flies SAN → Narita nonstop. Leaving Dec 20 or Dec 22 is cheaper than Dec 18.",
-      picks: [["Cheapest nonstop to Japan", 2294, "HND", "LAX", "Delta, Dec 22 – Jan 2"], ["Cheapest nonstop to Korea", 2444, "ICN", "LAX", "Air Premia, Dec 22 – Jan 2"], ["Cheap with a short connection", 2292, "KIX", "LAX", "Asiana / Korean Air via Seoul, to Osaka"], ["Lowest price overall", 2115, "TYO", "LAX", "Air Canada via Vancouver, Dec 20 – 31"]],
-      notes: [
-        BUDGET_NOTE,
-        "<strong>You land the next day</strong> because you cross the date line. Every trip here is still 11 days or longer.",
-        "<strong>Leaving Dec 20 or Dec 22 is cheaper.</strong> Nonstops to Tokyo cost about $500 – $1,250 less than on Dec 18, and Osaka starts at $2,292 on Dec 20 (Asiana / Korean Air via Seoul).",
-        "<strong>LAX and SAN have nonstops.</strong> JAL flies SAN → Narita nonstop for $3,082. SAN, SNA and ONT were searched for Dec 18 – Jan 2 only.",
-        "<strong>SNA → Tokyo is now over budget,</strong> starting at $4,249. Turn off “Under $4,000” to see it. SNA → Seoul still starts at $3,418."
-      ]
-    },
-    pe: {
-      rows: PE,
-      note: "Most cheap premium economy fares put at least one flight in plain economy. The first two picks are premium economy on every flight.",
-      picks: [["Best premium economy nonstop", 3786, "TYO", "LAX", "United, Dec 22 – Jan 2. Premium economy on every flight"], ["Cheapest full premium economy to Korea", 4114, "ICN", "LAX", "Air Premia nonstop, Dec 20 – 31. Premium economy on every flight"], ["Cheapest to Japan", 2596, "TYO", "SNA", "Part of the trip is in economy"], ["Cheap from LAX", 3434, "TYO", "LAX", "Part of the trip is in economy"]],
-      notes: [
-        "<strong>“Part economy” fares</strong> have at least one flight in plain economy. Often that's a short connection, like LAX to SFO, but on some it's a long flight. Check which flight is economy in Google Flights before you book.",
-        BUDGET_NOTE,
-        "<strong>Dec 22 – Jan 2 has the cheapest premium economy nonstop,</strong> United to Tokyo at $3,786. ANA's is $4,113. On Dec 20 – 31 nonstops to Tokyo are now $5,224 (American) and $5,703 (United), and on Dec 18 the cheapest is ANA at $4,029.",
-        "<strong>Searched:</strong> LAX for all three date pairs. SAN, SNA and ONT for Dec 20 – 31, plus SAN to Tokyo for Dec 22 – Jan 2."
-      ]
-    },
-    bus: {
-      rows: WINTER_BUS,
-      note: "Nothing is under $4,000. The cheapest business fare is $6,559, and the cheapest nonstop is $7,525.",
-      picks: [["Cheapest business fare", 6559, "TYO", "LAX", "Asiana via Seoul, to Tokyo. $2,559 over budget"], ["Cheapest nonstop to Korea", 8041, "ICN", "LAX", "Asiana, Dec 20 – 31"], ["Cheapest full business to Seoul", 7478, "ICN", "LAX", "Delta / Korean Air via San Francisco"], ["Best nonstop to Tokyo", 7525, "TYO", "LAX", "United, Dec 20 – 31"]],
-      notes: [
-        "<strong>Nothing is under $4,000.</strong> Turn off “Under $4,000” above to see what was found. December business class is priced well above the other seasons.",
-        BUDGET_NOTE,
-        "<strong>Dec 20 – 31 is the cheapest window</strong> for business class. Dec 18 – Jan 2 costs $1,400 to $3,300 more.",
-        "<strong>Business the whole way:</strong> the Asiana fares via Seoul were not flagged as mixed, but check each leg in Google Flights. Fares marked “Part economy” include at least one economy flight.",
-        "<strong>Searched:</strong> LAX to Tokyo, Osaka and Seoul on all three date pairs. SAN to Tokyo and Seoul on Dec 20 – 31. SNA and ONT were not searched, since every LAX fare was far over budget."
-      ]
-    }
-  },
   spring: {
     eco: {
-      rows: SPRING_ECO,
-      note: "Spring economy is the cheapest of the year: round trips start around $950. Nonstops to Tokyo start at $1,188.",
-      picks: [["Lowest price overall", 956, "ICN", "LAX", "Cathay Pacific via Hong Kong, Mar 20 – 27"], ["Cheapest nonstop to Korea", 994, "ICN", "LAX", "Asiana, Mar 21 – 27"], ["Cheapest nonstop to Japan", 1188, "TYO", "LAX", "ZIPAIR, a low-cost airline. Bags and meals cost extra"], ["Cheapest to Osaka", 1080, "KIX", "LAX", "Cathay Pacific via Hong Kong, Mar 20 – 27"]],
+      rows: R["spring-eco"].map(row),
+      note: "The lowest economy fare found is $782 to Beijing from LAX (China Eastern, 1 stop via Shanghai). Nonstops: Shanghai from $951, Seoul from $879; none found to Beijing.",
+      picks: [["Lowest price overall", 782, "PKX", "LAX", ""], ["Cheapest nonstop", 879, "ICN", "LAX", ""], ["Cheapest to Shanghai", 842, "PVG", "LAX", ""]],
       notes: [
-        BUDGET_NOTE,
-        "<strong>Every fare is far under $4,000.</strong> Nonstops on full-service airlines: ANA, American and Singapore Airlines to Tokyo from $1,654, Asiana and Korean Air to Seoul from $994.",
-        "<strong>Cheapest dates:</strong> Mar 20 – 27 for Seoul, Osaka and Tokyo with a stop, Mar 21 – 27 for Tokyo nonstops. The dates are close.",
-        "<strong>Osaka has no nonstop from LAX</strong> except JAL on Mar 20 – 27 and 21 – 27 ($2,752 and up).",
-        "<strong>Searched:</strong> " + COVER.std + " Non-LAX airports were searched for Mar 19 – 25."
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>You land the next day or later</strong> because you cross the date line.",
+        "<strong>Cheapest by city:</strong> Shanghai $842, Beijing $782, Seoul $879. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Dates:</strong> Mar 16 – 26 (10 days). The window only fits one trip of 10 or more days.",
+        "<strong>33 of 33 fares are under $4,000.</strong>",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Mar 16 – Mar 26 only (SAN from $1,194, ONT from $918; LAX from $782 that week)."
       ]
     },
     pe: {
-      rows: SPRING_PE,
-      note: "Premium economy nonstops to Tokyo start at $3,823 (ANA, Mar 20 – 27). Seoul is cheaper at $2,584 on Air Premia.",
-      picks: [["Best premium economy nonstop to Tokyo", 3823, "TYO", "LAX", "ANA, Mar 20 – 27. Premium economy on every flight"], ["Cheapest full premium economy to Seoul", 2584, "ICN", "LAX", "Air Premia nonstop, Mar 19 – 25"], ["Cheapest nonstop to Osaka", 3926, "KIX", "LAX", "JAL, Mar 21 – 27. Premium economy on every flight"], ["Lowest price overall", 2115, "TYO", "LAX", "China Airlines via Taipei, Mar 21 – 27. Part of the trip is in economy"]],
+      rows: R["spring-pe"].map(row),
+      note: "The lowest premium economy fare found is $2,034 to Seoul from LAX (Air Premia, nonstop). Nonstops: Seoul from $2,034; none found to Shanghai or Beijing.",
+      picks: [["Lowest price overall", 2034, "ICN", "LAX", "Premium economy on every flight"], ["Cheapest to Shanghai", 2156, "PVG", "LAX", "Part of the trip is in economy"], ["Cheapest to Beijing", 2519, "PKX", "LAX", "Part of the trip is in economy"]],
       notes: [
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>Cheapest by city:</strong> Shanghai $2,156, Beijing $2,519, Seoul $2,034. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Dates:</strong> Mar 16 – 26 (10 days). The window only fits one trip of 10 or more days.",
+        "<strong>26 of 32 fares are under $4,000.</strong>",
         "<strong>“Part economy” fares</strong> have at least one flight in plain economy. Check which one in Google Flights before you book.",
-        BUDGET_NOTE,
-        "<strong>Nonstops are the expensive part.</strong> ANA, JAL, American and United to Tokyo run about $3,823 – $4,699 depending on the date (American is $3,919 on Mar 21 – 27), and JAL to Osaka is $3,926 or more.",
-        "<strong>Seoul is the bargain:</strong> Air Premia is nonstop and premium economy the whole way for $2,584 – $2,989.",
-        "<strong>Searched:</strong> " + COVER.std + " Non-LAX airports were searched for Mar 21 – 27. None had a premium economy fare the whole way."
+        "<strong>Premium economy the whole way:</strong> 5 fares found, cheapest $2,034 to Seoul from LAX (Air Premia, nonstop). Use the “Premium economy the whole way” filter to see them.",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Mar 16 – Mar 26 only (SAN from $2,317, ONT from $2,140; LAX from $2,034 that week)."
       ]
     },
     bus: {
-      rows: SPRING_BUS,
-      note: "Nothing is under $4,000 now. Osaka starts at $5,317, Seoul at $5,557 (China Southern via Guangzhou) and Tokyo at $5,615 (EVA Air via Taipei). Nonstops start at $6,663.",
-      picks: [["Cheapest to Tokyo", 5615, "TYO", "LAX", "EVA Air via Taipei, Mar 19 – 25. $1,615 over budget"], ["Cheapest to Osaka", 5317, "KIX", "LAX", "China Airlines via Taipei. $1,317 over budget"], ["Cheapest to Seoul", 5557, "ICN", "LAX", "China Southern via Guangzhou. $1,557 over budget"], ["Best nonstop to Tokyo", 7974, "TYO", "LAX", "JAL, Mar 20 – 27. $3,974 over budget"]],
+      rows: R["spring-bus"].map(row),
+      note: "The lowest business fare found is $4,709 to Shanghai from LAX (United / Air China, 2 stops via SFO, Beijing). Nonstops: Shanghai from $5,781, Seoul from $7,314; none found to Beijing.",
+      picks: [["Lowest price overall", 4709, "SHA", "LAX", "Business on every flight. $709 over budget"], ["Cheapest nonstop", 5781, "PVG", "LAX", "Business on every flight. $1,781 over budget"], ["Cheapest to Beijing", 4809, "PKX", "LAX", "Business on every flight. $809 over budget"], ["Cheapest to Seoul", 4935, "ICN", "SAN", "Part of the trip is in economy. $935 over budget"]],
       notes: [
-        BUDGET_NOTE,
-        "<strong>Nothing is under $4,000.</strong> The Asiana via Seoul fares that were under budget before ($3,718 – $3,722) no longer appear. Turn off “Under $4,000” above to see what was found.",
-        "<strong>Osaka, Seoul and Tokyo are within about $300 of each other:</strong> Osaka from $5,317, Seoul from $5,557, Tokyo from $5,615. Asiana's nonstop to Seoul is $6,663 and Korean Air's is $7,530.",
-        "<strong>Nonstops to Japan</strong> are $7,974 or more.",
-        "<strong>Searched:</strong> " + COVER.busLight + " SNA → Tokyo for Mar 19 – 25 came to $5,894 and up, and SAN → Tokyo to $8,424 and up."
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>Cheapest by city:</strong> Shanghai $4,709, Beijing $4,809, Seoul $4,935. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Dates:</strong> Mar 16 – 26 (10 days). The window only fits one trip of 10 or more days.",
+        "<strong>Nothing is under $4,000.</strong> Turn off “Under $4,000” above to see what was found.",
+        "<strong>“Part economy” fares</strong> have at least one flight in plain economy. Check which one in Google Flights before you book.",
+        "<strong>Business the whole way:</strong> 23 fares found, cheapest $4,709 to Shanghai from LAX (United / Air China, 2 stops via SFO, Beijing). Use the “Business the whole way” filter to see them.",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Mar 16 – Mar 26 only (SAN from $4,935, ONT from $5,522; LAX from $4,709 that week)."
       ]
     }
   },
   summer: {
     eco: {
-      rows: SUMMER_ECO,
-      note: "Summer economy is also cheap. Nonstop to Seoul on Air Premia is $1,014, and nonstop to Tokyo starts at $986 (Singapore Airlines).",
-      picks: [["Cheapest nonstop to Korea", 1014, "ICN", "LAX", "Air Premia, Jul 6 – 16"], ["Cheapest nonstop to Tokyo", 986, "TYO", "LAX", "Singapore Airlines, Jul 20 – Aug 2"], ["Cheapest nonstop to Osaka", 1396, "KIX", "LAX", "JAL, Jul 20 – Aug 2"], ["Cheapest to Osaka with a stop", 1200, "KIX", "LAX", "Korean Air via Seoul"]],
+      rows: R["summer-eco"].map(row),
+      note: "The lowest economy fare found is $1,022 to Shanghai from LAX (Cathay Pacific, 1 stop via HKG). Nonstops: Shanghai from $1,358, Seoul from $1,194; none found to Beijing.",
+      picks: [["Lowest price overall", 1022, "SHA", "LAX", ""], ["Cheapest nonstop", 1194, "ICN", "LAX", ""], ["Cheapest to Beijing", 1170, "PKX", "LAX", ""], ["Cheapest to Seoul", 1026, "ICN", "LAX", ""]],
       notes: [
-        BUDGET_NOTE,
-        "<strong>Every fare is far under $4,000.</strong> United, ANA and Delta all fly nonstop to Tokyo for $1,209 – $1,322.",
-        "<strong>Jul 20 – Aug 2 and Jul 6 – 16 are cheapest for Tokyo and Seoul.</strong> Osaka is cheapest on Jun 1 – 11 ($1,200 via Seoul). Jun 1 – 11 and Jun 15 – 25 cost $70 – $500 more for Tokyo and Seoul, mostly on Air Premia to Seoul.",
-        "<strong>SAN → Tokyo has a JAL nonstop</strong> for $1,844.",
-        "<strong>Searched:</strong> " + COVER.std + " Non-LAX airports were searched for Jul 20 – Aug 2."
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>You land the next day or later</strong> because you cross the date line.",
+        "<strong>Cheapest by city:</strong> Shanghai $1,022, Beijing $1,170, Seoul $1,026. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Cheapest dates from LAX:</strong> Jul 20 – Aug 2 from $1,022; Jul 6 – Jul 16 from $1,026; Jun 1 – Jun 11 from $1,152; Jun 15 – Jun 25 from $1,170.",
+        "<strong>87 of 87 fares are under $4,000.</strong>",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Jul 20 – Aug 2 only (SAN from $1,148, ONT from $1,638; LAX from $1,022 that week)."
       ]
     },
     pe: {
-      rows: SUMMER_PE,
-      note: "Full premium economy starts at $2,084 to Seoul (Air Premia nonstop) and $2,236 to Tokyo (Singapore Airlines nonstop). All of it is under budget.",
-      picks: [["Cheapest full premium economy to Seoul", 2084, "ICN", "LAX", "Air Premia nonstop, Jul 6 – 16"], ["Cheapest full premium economy to Tokyo", 2236, "TYO", "LAX", "Singapore Airlines nonstop, Jul 6 – 16"], ["Best JAL nonstop to Tokyo", 2409, "TYO", "LAX", "JAL, Jul 6 – 16. Premium economy on every flight"], ["Best nonstop to Osaka", 2556, "KIX", "LAX", "JAL, Jul 6 – 16"]],
+      rows: R["summer-pe"].map(row),
+      note: "The lowest premium economy fare found is $2,084 to Seoul from LAX (Air Premia, nonstop). Nonstops: Shanghai from $2,617, Seoul from $2,084; none found to Beijing.",
+      picks: [["Lowest price overall", 2084, "ICN", "LAX", "Premium economy on every flight"], ["Cheapest to Shanghai", 2187, "PVG", "SAN", "Part of the trip is in economy"], ["Cheapest to Beijing", 2379, "PKX", "LAX", "Part of the trip is in economy"]],
       notes: [
-        "<strong>“Part economy” fares</strong> have at least one flight in plain economy. The cheapest, $2,272 to Tokyo on Air Canada via Vancouver, is one of them.",
-        BUDGET_NOTE,
-        "<strong>All dates are close.</strong> Premium economy nonstops to Tokyo are $2,236 – $2,718 on every date pair.",
-        "<strong>Non-LAX airports</strong> had no fare that was premium economy the whole way, except JAL SAN → Narita nonstop for $2,936.",
-        "<strong>Searched:</strong> " + COVER.std + " Non-LAX airports were searched for Jul 20 – Aug 2."
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>Cheapest by city:</strong> Shanghai $2,187, Beijing $2,379, Seoul $2,084. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Cheapest dates from LAX:</strong> Jul 6 – Jul 16 from $2,084; Jul 20 – Aug 2 from $2,230; Jun 1 – Jun 11 from $2,379; Jun 15 – Jun 25 from $2,379.",
+        "<strong>69 of 82 fares are under $4,000.</strong>",
+        "<strong>“Part economy” fares</strong> have at least one flight in plain economy. Check which one in Google Flights before you book.",
+        "<strong>Premium economy the whole way:</strong> 17 fares found, cheapest $2,084 to Seoul from LAX (Air Premia, nonstop). Use the “Premium economy the whole way” filter to see them.",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Jul 6 – Jul 16 only (SAN from $2,187, ONT from $2,630; LAX from $2,084 that week)."
       ]
     },
     bus: {
-      rows: SUMMER_BUS,
-      note: "ZIPAIR nonstop business to Tokyo is under budget on all four date pairs, from $3,477. Everything else is over $4,000.",
-      picks: [["Cheapest business to Tokyo", 3477, "TYO", "LAX", "ZIPAIR nonstop, Jul 20 – Aug 2"], ["Next cheapest date", 3832, "TYO", "LAX", "ZIPAIR nonstop, Jul 6 – 16"], ["Cheapest to Seoul", 4618, "ICN", "LAX", "Philippine Airlines via Manila. $618 over budget"], ["Cheapest to Osaka", 4641, "KIX", "LAX", "Philippine Airlines via Manila. $641 over budget"]],
+      rows: R["summer-bus"].map(row),
+      note: "The lowest business fare found is $4,292 to Seoul from SAN (Delta, 1 stop via SLC). Nonstops: Shanghai from $7,849, Seoul from $7,164; none found to Beijing.",
+      picks: [["Lowest price overall", 4292, "ICN", "SAN", "Part of the trip is in economy. $292 over budget"], ["Cheapest nonstop", 7164, "ICN", "LAX", "Business on every flight. $3,164 over budget"], ["Cheapest to Shanghai", 4321, "SHA", "LAX", "Business on every flight. $321 over budget"], ["Cheapest to Beijing", 4360, "PKX", "LAX", "Part of the trip is in economy. $360 over budget"]],
       notes: [
-        BUDGET_NOTE,
-        "<strong>ZIPAIR is a low-cost airline.</strong> Its business seats are flat beds, but meals, baggage and seat choice may cost extra, and it only flies LAX → Tokyo Narita.",
-        "<strong>Full-service nonstops to Tokyo</strong> (ANA, United, JAL, American) cost $6,479 – $7,904.",
-        "<strong>Tokyo (Jul 20 – Aug 2 only), Seoul and Osaka</strong> start at about $4,600 – $4,700 on Philippine Airlines via Manila. Asiana via Seoul is $5,120 – $5,123.",
-        "<strong>Searched:</strong> " + COVER.busLight + " SAN, SNA and ONT to Tokyo and SAN to Seoul for Jul 20 – Aug 2 were all $5,383 or more."
+        "<strong>Price is the lowest round trip for that outbound flight.</strong> The return flight you choose can raise it.",
+        "<strong>Cheapest by city:</strong> Shanghai $4,321, Beijing $4,360, Seoul $4,292. Shanghai covers both airports, Pudong (PVG) and Hongqiao (SHA).",
+        "<strong>Cheapest dates from LAX:</strong> Jul 20 – Aug 2 from $4,321; Jun 15 – Jun 25 from $4,360; Jul 6 – Jul 16 from $4,360; Jun 1 – Jun 11 from $4,362.",
+        "<strong>Nothing is under $4,000.</strong> Turn off “Under $4,000” above to see what was found.",
+        "<strong>“Part economy” fares</strong> have at least one flight in plain economy. Check which one in Google Flights before you book.",
+        "<strong>Business the whole way:</strong> 69 fares found, cheapest $4,321 to Shanghai from LAX (Cathay Pacific, 1 stop via HKG). Use the “Business the whole way” filter to see them.",
+        "<strong>Searched:</strong> LAX to Shanghai, Beijing and Seoul on every date pair. SAN and ONT to the same cities for Jul 20 – Aug 2 only (SAN from $4,292, ONT from $5,823; LAX from $4,321 that week)."
       ]
     }
   }
 };
 
-// Google Flights price tracker label for each route and date pair (l = low, t = typical, h = high), last read Nov 19, 2026 for the routes searched.
-// Google shows no label for premium economy. Keys are FROM + TO + date pair (Tokyo airports count as TYO).
+// Google Flights price tracker label for each route and date pair (l = low, t = typical, h = high), read Nov 30, 2026.
+// Google shows no label for premium economy or for some routes. Keys are FROM + TO + date pair (Shanghai airports count as SHG).
 const TRACK = {
-  "winter-eco": { h: "LAXTYOb LAXKIXb LAXICNb", def: "h" },
-  "spring-eco": { t: "LAXTYOa LAXKIXa LAXICNa LAXTYOb LAXKIXb LAXICNb SNAICNa", def: "t" },
-  "summer-eco": { l: "LAXTYOa LAXKIXa LAXICNa LAXTYOb LAXKIXb LAXICNb", t: "LAXTYOd LAXKIXd LAXICNd SANICNd", def: "t" },
-  "winter-bus": { t: "SANICNb LAXKIXb LAXTYOb SANTYOb", h: "LAXTYOa LAXKIXa LAXICNa LAXTYOc LAXKIXc LAXICNc LAXICNb" },
-  "spring-bus": { t: "LAXTYOb LAXKIXa SNATYOa LAXKIXb LAXKIXc", h: "LAXICNb LAXICNc SANTYOa LAXTYOa LAXTYOc LAXICNa" },
-  "summer-bus": { l: "LAXTYOa LAXTYOb", t: "LAXTYOd LAXKIXd LAXICNd SANTYOd", h: "LAXICNa LAXKIXc LAXICNc ONTTYOd", def: "t" }
+  "spring-eco": {
+    "l": "ONTICNa",
+    "t": "LAXICNa ONTPKXa ONTSHGa SANICNa SANPKXa SANSHGa"
+  },
+  "summer-eco": {
+    "l": "LAXICNa LAXICNb LAXSHGa LAXSHGb ONTPKXd SANSHGd",
+    "t": "LAXICNc LAXICNd LAXSHGc LAXSHGd ONTICNd ONTSHGd SANICNd SANPKXd"
+  },
+  "spring-bus": {
+    "l": "ONTPKXa",
+    "t": "LAXICNa ONTICNa ONTSHGa SANICNa SANPKXa SANSHGa"
+  },
+  "summer-bus": {
+    "l": "SANICNd SANSHGd",
+    "t": "LAXICNd LAXSHGa LAXSHGb LAXSHGc LAXSHGd ONTICNd ONTPKXd ONTSHGd SANPKXd",
+    "h": "LAXICNa LAXICNb LAXICNc"
+  }
 };
 function level(f) {
   const T = TRACK[state.season + "-" + state.cabin]; if (!T) return "";
-  const k = f.from + (f.to === "HND" || f.to === "NRT" ? "TYO" : f.to) + f.dk;
+  const k = f.from + (f.to === "PVG" || f.to === "SHA" ? "SHG" : f.to) + f.dk;
   for (const s of ["l", "t", "h"]) if (T[s] && T[s].split(" ").includes(k)) return s;
   return T.def || "";
 }
@@ -1016,15 +322,15 @@ const priceBox = f => { const v = level(f); return v ? `<span class="lv lv-${v}"
 
 const money = n => "$" + n.toLocaleString("en-US");
 // Country flag drawn in the page (flag emoji show as letters on Windows)
-const flag = to => DEST[to][1] === "Korea" ? '<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="South Korea"><use href="#f-kr"/></svg>' : '<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Japan"><use href="#f-jp"/></svg>';
+const flag = to => DEST[to][1] === "Korea" ? '<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="South Korea"><use href="#f-kr"/></svg>' : '<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="China"><use href="#f-cn"/></svg>';
 const stopLabel = s => s === 0 ? "Nonstop" : s === 1 ? "1 stop" : "2 stops";
 const hours = s => parseInt(s, 10);
 const HASHC = { economy: "eco", premium: "pe", business: "bus" };
 
-const state = { season: "winter", cabin: "eco", dest: "all", from: "all", nonstop: false, full: false, budget: true };
+const state = { season: "spring", cabin: "eco", dest: "all", from: "all", nonstop: false, full: false, budget: true };
 function readHash() {
   const [s, c] = location.hash.slice(1).toLowerCase().split("-");
-  if (s === "economy" || s === "premium" || s === "business") { state.season = "winter"; state.cabin = HASHC[s]; return true; }
+  if (s === "economy" || s === "premium" || s === "business") { state.season = "spring"; state.cabin = HASHC[s]; return true; }
   if (!SEASONS[s]) return false;
   state.season = s; if (HASHC[c]) state.cabin = HASHC[c];
   return true;
@@ -1041,15 +347,15 @@ function renderAll() {
   const S = SEASONS[state.season], C = DATA[state.season][state.cabin], cab = CAB[state.cabin];
   document.querySelectorAll("#f-season button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.season));
   document.querySelectorAll("#f-cabin button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === state.cabin));
-  document.getElementById("h1").textContent = S.name + " " + cab.name + " to Japan & Korea";
-  document.title = "Fares to Japan & Korea";
-  document.getElementById("lede").textContent = "Round-trip " + cab.name + " fares from Southern California, found on Google Flights on Nov 19, 2026. Prices are per person for 1 adult and include taxes. They change often.";
-  document.getElementById("chips").innerHTML = S.chips.map(t => `<span class="chip">${t}</span>`).join("") + ["LAX · SAN · SNA · ONT", "Under $4,000"].map(t => `<span class="chip">${t}</span>`).join("");
+  document.getElementById("h1").textContent = S.name + " " + cab.name + " to China & Korea";
+  document.title = "Fares to China & Korea";
+  document.getElementById("lede").textContent = "Round-trip " + cab.name + " fares from Southern California, found on Google Flights on Nov 30, 2026. Prices are per person for 1 adult and include taxes. They change often.";
+  document.getElementById("chips").innerHTML = S.chips.map(t => `<span class="chip">${t}</span>`).join("") + ["LAX · SAN · ONT", "Under $4,000"].map(t => `<span class="chip">${t}</span>`).join("");
   document.getElementById("picks-note").textContent = C.note;
   document.getElementById("full-wrap").hidden = state.cabin === "eco";
   document.getElementById("full-label").textContent = state.cabin === "bus" ? "Business the whole way" : "Premium economy the whole way";
   document.getElementById("legend").innerHTML = TRACK[state.season + "-" + state.cabin]
-    ? 'Price color is Google\'s price tracker for that route and those dates: <span class="lv lv-l">low</span> <span class="lv lv-t">typical</span> <span class="lv lv-h">high</span>'
+    ? 'Price color is Google\'s price tracker for that route and those dates: <span class="lv lv-l">low</span> <span class="lv lv-t">typical</span> <span class="lv lv-h">high</span>. Fares with no color have no tracker label.'
     : "Google doesn't show its low / typical / high price tracker for premium economy, so these prices aren't color coded.";
   document.getElementById("notes").innerHTML =C.notes.map(n => `<li>${n}</li>`).join("");
   document.getElementById("picks").innerHTML = C.picks.map(([tag, p, to, from = "LAX", note]) => {
@@ -1117,8 +423,8 @@ document.getElementById("f-full").addEventListener("change", e => { state.full =
 document.getElementById("f-budget").addEventListener("change", e => { state.budget = e.target.checked; render(); });
 renderAll();
 </script>
-<!-- refreshed Nov 19, 2026 (light refresh, 33 searches, merged against live 1794921569-b3d3) -->
 
 
 
+<!-- China and Korea rebuild Nov 30, 2026 (full search, 81 searches; replaces Japan data from live 1795094313-ae94) -->
 <script>(function(){function ph(){parent.postMessage({fares:document.documentElement.scrollHeight},"*")}new ResizeObserver(ph).observe(document.body);addEventListener("load",ph);ph()})();</script></body></html>
